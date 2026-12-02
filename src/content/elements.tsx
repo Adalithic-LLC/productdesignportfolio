@@ -6,6 +6,7 @@ import { Editable } from './Editable';
 import { BlockSlot } from './EditableBlocks';
 import { EditableImage } from './EditableImage';
 import { useContent } from './ContentContext';
+import { ArcatextStrategicOptions } from '@/components/ArcatextStrategicOptions';
 import { useFullBleed } from '@/lib/useFullBleed';
 import { Mark } from '@/components/BrandMark';
 import RewordOptionScreen, { OPTION_SCREENS, type OptionScreen } from '@/components/RewordOptionScreen';
@@ -928,6 +929,16 @@ export const ELEMENTS: ElementDef[] = [
     group: 'Layout',
     defaultData: { cols: '3', rows: '1' },
     body: (ctx) => <GridElement ctx={ctx} />,
+  },
+  {
+    /* Not in "Cards": it lays out its own five cards and a run of them would
+       never be gridded. Its content lives at `arcatext.strategy.options`,
+       which is too large and too nested to sit in a block's `data`. */
+    id: 'strategy-options',
+    label: 'Strategic options',
+    group: 'Layout',
+    defaultData: {},
+    body: () => <ArcatextStrategicOptions />,
   },
   {
     id: 'spacer',
