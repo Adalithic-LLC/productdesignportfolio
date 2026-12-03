@@ -3887,6 +3887,10 @@
           "name": "AI"
         },
         {
+          "n": "Phase 5",
+          "name": "Community"
+        },
+        {
           "n": "Phase 3",
           "name": "Data"
         },
@@ -3895,8 +3899,8 @@
           "name": "Enterprise"
         },
         {
-          "n": "Phase 5",
-          "name": "Community"
+          "n": "Phase 6",
+          "name": "Vocabulary Goals"
         }
       ],
       "rows": [
@@ -3934,19 +3938,19 @@
               "text": "Internal AI Conversation Platform"
             },
             {
-              "col": 3,
+              "col": 4,
               "span": 1,
               "text": "Data Driven Insights & Stats"
             },
             {
-              "col": 4,
-              "span": 1,
-              "text": "Teacher Tools"
-            },
-            {
               "col": 5,
               "span": 1,
-              "text": "User to user chat platform"
+              "text": "Teacher Insight into Student Progress"
+            },
+            {
+              "col": 3,
+              "span": 1,
+              "text": "Peer-to-peer chat platform"
             }
           ]
         },
@@ -3958,7 +3962,7 @@
             {
               "col": 1,
               "span": 1,
-              "text": "Peer-to-peer learning in any messaging app, with friends / family / student groups"
+              "text": "Learning in any messaging app, with friends / family / student groups"
             },
             {
               "col": 2,
@@ -3966,26 +3970,26 @@
               "text": "24/7 access to customizable conversations"
             },
             {
-              "col": 3,
+              "col": 4,
               "span": 1,
               "text": "Understanding performance & encouraging continued engagement"
             },
             {
-              "col": 4,
-              "span": 1,
-              "text": "Leveraging data to create teacher assessment tools & accelerate student performance"
-            },
-            {
               "col": 5,
               "span": 1,
-              "text": "fdsafdsaf"
+              "text": "Leveraging allowed user data to create teacher assessment tools & accelerate student performance"
+            },
+            {
+              "col": 3,
+              "span": 1,
+              "text": "Real conversation with real people"
             }
           ]
         },
         {
           "label": "Target",
           "kind": "bands",
-          "tint": "target",
+          "tint": "ai",
           "bands": [
             {
               "col": 1,
@@ -3993,7 +3997,7 @@
               "text": "Hobbyist learners, language community members, online teachers"
             },
             {
-              "col": 4,
+              "col": 5,
               "span": 1,
               "text": "Teachers"
             },
@@ -4003,12 +4007,12 @@
               "text": "Professional learners (ie doctors)"
             },
             {
-              "col": 3,
+              "col": 4,
               "span": 1,
               "text": "Advanced learners"
             },
             {
-              "col": 5,
+              "col": 3,
               "span": 1,
               "text": "fdsafsd"
             }
@@ -4035,7 +4039,7 @@
               "text": "Established language learning apps / platforms"
             },
             {
-              "col": 5,
+              "col": 3,
               "span": 1,
               "text": "fdsafdafd"
             }
@@ -4057,7 +4061,7 @@
               "text": "Google Gboard"
             },
             {
-              "col": 5,
+              "col": 3,
               "span": 1,
               "text": "fdsafsdaf"
             }
@@ -4128,7 +4132,7 @@
               ]
             },
             {
-              "col": 3,
+              "col": 4,
               "span": 1,
               "items": [
                 {
@@ -4150,7 +4154,7 @@
               ]
             },
             {
-              "col": 4,
+              "col": 5,
               "span": 1,
               "items": [
                 {
@@ -4168,7 +4172,7 @@
               ]
             },
             {
-              "col": 5,
+              "col": 3,
               "span": 1,
               "text": "fdsafdsfdsafdsa\nfdsafdsafdsf\nfdsafdsaf\nd\nfds\naf"
             }
@@ -4190,7 +4194,7 @@
               "text": "Extra token usage (LLM & TTS)"
             },
             {
-              "col": 5,
+              "col": 3,
               "span": 1,
               "text": "fdsafsdf"
             }
@@ -4215,7 +4219,7 @@
               ]
             },
             {
-              "col": 5,
+              "col": 3,
               "span": 1,
               "text": "fdsafsdf"
             }
@@ -6455,16 +6459,6 @@
                 "text": "Create an educational system where translation is only part of the value."
               }
             ]
-          },
-          {
-            "type": "element",
-            "variant": "spacer",
-            "data": {
-              "height": "300",
-              "eyebrow": "Recommendation 01",
-              "text": "fjkdsla;f jkdsla'f"
-            },
-            "text": "Scripted exercises and flashcards rarely prepare learners for the unpredictable, personal conversations they actually want to have."
           }
         ],
         "hidden": [
