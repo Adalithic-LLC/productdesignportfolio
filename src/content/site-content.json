@@ -2017,11 +2017,11 @@
       "intro": "Quotes from the discovery interviews, sorted the way they were sorted when the insights came out of them: a column per insight, and inside it the groups the notes fell into.",
       "clusters": [
         {
-          "id": "real-conversations",
-          "insight": "Most language apps are disconnected from real conversations",
+          "id": "disconnected",
+          "insight": "Apps are disconnected from real life",
           "groups": [
             {
-              "title": "Finished the course, froze in the room",
+              "title": "Years in, still can't converse",
               "notes": [
                 {
                   "who": "P04 · Spanish, 3 yrs",
@@ -2034,91 +2034,78 @@
                 {
                   "who": "P19 · Spanish, 28",
                   "text": "I mean honestly I just. I open it on the train, do the thing, close it, and I couldn't tell you one sentence I learned."
+                },
+                {
+                  "who": "P02 · Japanese, 41",
+                  "text": "My comprehension is fine when I control the pace. The moment somebody speaks at me, it all goes."
                 }
               ]
             },
             {
-              "title": "Words nobody actually texts",
+              "title": "Lessons don't look like real talk",
               "notes": [
                 {
                   "who": "P07 · Korean",
                   "text": "The sentences in there are nothing like what people actually text me."
                 },
                 {
+                  "who": "P23 · French, 17",
+                  "text": "nobody says 'the owl drinks milk' lol. i need to say im running late"
+                },
+                {
+                  "who": "P15 · Portuguese",
+                  "text": "Real messages are full of slang and typos and half-finished thoughts. The app never once prepared me for that."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "generic-paths",
+          "insight": "Generic paths are prioritized over personal goals",
+          "groups": [
+            {
+              "title": "Not what I want to say",
+              "notes": [
+                {
+                  "who": "P09 · Spanish",
+                  "text": "Most of the stuff I learn in duolingo isn't even what I want to say."
+                },
+                {
+                  "who": "P12 · Spanish, 34",
+                  "text": "I'm learning this for my in-laws. Not to order food in Madrid."
+                },
+                {
                   "who": "P26 · German, work",
                   "text": "I need the vocabulary for standups and emails. It keeps giving me zoo animals."
+                }
+              ]
+            },
+            {
+              "title": "The app decides, not me",
+              "notes": [
+                {
+                  "who": "P05 · Mandarin",
+                  "text": "There's no place to tell it what I care about. It just hands me the next unit."
                 },
                 {
-                  "who": "P02 · Japanese, 41",
-                  "text": "It taught me to describe a bear. It has never once taught me to apologise for being late."
+                  "who": "P18 · Spanish, 22",
+                  "text": "like let me say 'this week i need restaurant stuff' and have it actually follow me"
+                },
+                {
+                  "who": "P30 · French",
+                  "text": "I skip the lessons that don't apply to me, and then it tells me off for breaking the streak. So I'm being punished for knowing what I need."
                 }
               ]
             }
           ]
         },
         {
-          "id": "aimless-chats",
-          "insight": "Chat sessions are enjoyable but aimless with uncertain value",
+          "id": "context",
+          "insight": "Translators don’t understand context",
           "groups": [
             {
-              "title": "Pleasant, but going nowhere",
-              "notes": [
-                {
-                  "who": "P12 · Mandarin, 31",
-                  "text": "We chat for an hour and it's lovely and I have no idea if I'm any better than last month."
-                },
-                {
-                  "who": "P18 · Thai, 35",
-                  "text": "It's a nice conversation. It isn't a lesson. I can't tell you which it's supposed to be."
-                },
-                {
-                  "who": "P03 · Spanish, 19",
-                  "text": "like we just talk? which is fine but then nothing happens with it"
-                }
-              ]
-            },
-            {
-              "title": "Nothing to take away afterwards",
-              "notes": [
-                {
-                  "who": "P15 · Spanish, 38",
-                  "text": "Everything I learned is buried in a chat log I'll never scroll through again."
-                },
-                {
-                  "who": "P09 · Arabic, 36",
-                  "text": "I would like something at the end of it. A list, a summary. Anything I could revise from."
-                },
-                {
-                  "who": "P23 · French, 44",
-                  "text": "The words I actually struggled with are the ones nothing keeps track of."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "awkward-translations",
-          "insight": "Bad quality and awkward translations create obstacles in language practice",
-          "groups": [
-            {
-              "title": "Afraid of the mistake, not the person",
-              "notes": [
-                {
-                  "who": "P08 · German, 22",
-                  "text": "My partner is a native speaker. I still text her in English, because I'd rather say nothing than say it wrong."
-                },
-                {
-                  "who": "P14 · Korean, 26",
-                  "text": "I have the people. I don't have the nerve."
-                },
-                {
-                  "who": "P21 · Japanese",
-                  "text": "I write it, I read it back, I delete it. Every time."
-                }
-              ]
-            },
-            {
-              "title": "The tool makes it worse, not safer",
+              "title": "Fluent-looking, still wrong",
               "notes": [
                 {
                   "who": "P03 · Spanish",
@@ -2133,352 +2120,49 @@
                   "text": "I sent something I thought was warm and it landed completely cold. I only found out because she asked if I was upset with her."
                 }
               ]
-            }
-          ]
-        },
-        {
-          "id": "partner-availability",
-          "insight": "Chat partners are not always available when people want to practice",
-          "groups": [
-            {
-              "title": "Different hours, different continents",
-              "notes": [
-                {
-                  "who": "P05 · Korean, 33",
-                  "text": "She's asleep when I'm free. I'm asleep when she is. We're basically pen pals."
-                },
-                {
-                  "who": "P20 · Vietnamese, 21",
-                  "text": "i get like twenty minutes before work and nobody is ever awake then"
-                },
-                {
-                  "who": "P13 · Russian, 45",
-                  "text": "By the time anyone replies I have lost the thought I wanted to practise."
-                }
-              ]
             },
             {
-              "title": "The conversation never gets going",
-              "notes": [
-                {
-                  "who": "P10 · Italian, 29",
-                  "text": "Two messages a day isn't a conversation. It's a very slow letter."
-                },
-                {
-                  "who": "P17 · Hindi, 30",
-                  "text": "You need the back and forth. One message, then nothing for a day, and the thread is dead."
-                },
-                {
-                  "who": "P01 · Mandarin, 24",
-                  "text": "I want to practise now, at eleven at night, when I actually have the energy for it."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "target-language-time",
-          "insight": "Learners don't have consistent practice in their target language",
-          "groups": [
-            {
-              "title": "We both want the same half",
-              "notes": [
-                {
-                  "who": "P15 · Spanish, 38",
-                  "text": "He wants English, I want Spanish, and we end up doing fifteen minutes each and calling it fair."
-                },
-                {
-                  "who": "P06 · French, 52",
-                  "text": "It is an exchange, so by definition half of it is not my practice."
-                },
-                {
-                  "who": "P20 · Vietnamese, 21",
-                  "text": "honestly half the time we just end up in english because its easier for both of us"
-                }
-              ]
-            },
-            {
-              "title": "It turns into a lesson I'm giving",
-              "notes": [
-                {
-                  "who": "P23 · French, 44",
-                  "text": "I spend most of it correcting their English. I am teaching, not learning."
-                },
-                {
-                  "who": "P12 · Mandarin, 31",
-                  "text": "I became the free tutor. That wasn't the deal."
-                },
-                {
-                  "who": "P16 · Japanese, 23",
-                  "text": "I'd rather talk to someone learning the same language as me than someone who needs mine."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "re-translating",
-          "insight": "Learners have to re-translate to remember previous discussion topics",
-          "groups": [
-            {
-              "title": "Scrolling back to work out where we were",
-              "notes": [
-                {
-                  "who": "P09 · Arabic, 36",
-                  "text": "Before I reply I have to go back and translate what we already said, just to remember the thread."
-                },
-                {
-                  "who": "P18 · Thai, 35",
-                  "text": "I've translated the same message three times on three different days."
-                },
-                {
-                  "who": "P01 · Mandarin, 24",
-                  "text": "the history is right there but its in a language i cant skim so its useless to me"
-                }
-              ]
-            },
-            {
-              "title": "Worse with more than one chat open",
-              "notes": [
-                {
-                  "who": "P05 · Korean, 33",
-                  "text": "With three conversations going I genuinely cannot remember who I've already asked what."
-                },
-                {
-                  "who": "P27 · Korean, 25",
-                  "text": "I asked her the same question twice in a week. Embarrassing."
-                },
-                {
-                  "who": "P13 · Russian, 45",
-                  "text": "Re-reading is the expensive part. In my own language it costs nothing. In Russian it costs ten minutes."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "restrictive-structure",
-          "insight": "Structure is restrictive rather than empowering",
-          "groups": [
-            {
-              "title": "I do want to know I'm progressing",
-              "notes": [
-                {
-                  "who": "P06 · French, 52",
-                  "text": "I like knowing there is an order to it. I am not asking for chaos."
-                },
-                {
-                  "who": "P24 · Spanish, 31",
-                  "text": "The path is the part I trust. I just want to steer it occasionally."
-                },
-                {
-                  "who": "P16 · Japanese, 23",
-                  "text": "Without a structure I drift. With only a structure I leave."
-                }
-              ]
-            },
-            {
-              "title": "But not about their topics",
-              "notes": [
-                {
-                  "who": "P05 · Mandarin",
-                  "text": "There's no place to tell it what I care about. It just hands me the next unit."
-                },
-                {
-                  "who": "P18 · Spanish, 22",
-                  "text": "like let me say 'this week i need restaurant stuff' and have it actually follow me"
-                },
-                {
-                  "who": "P25 · Portuguese, 27",
-                  "text": "I skip the lessons that don't apply to me, and then it tells me off for breaking the streak. So I'm being punished for knowing what I need."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "teachers-excluded",
-          "insight": "Language apps exclude teachers",
-          "groups": [
-            {
-              "title": "The app and the classroom never meet",
-              "notes": [
-                {
-                  "who": "T01 · teacher, Spanish",
-                  "text": "They all use something at home. I have no idea what any of it is teaching them."
-                },
-                {
-                  "who": "T04 · teacher, French",
-                  "text": "It is positioned against me, as if the choice is the app or the lesson. In practice they do both and the two never connect."
-                },
-                {
-                  "who": "T02 · teacher, Japanese",
-                  "text": "I set homework. The app sets something else. The student does whichever is easier."
-                }
-              ]
-            },
-            {
-              "title": "What a teacher would actually use",
-              "notes": [
-                {
-                  "who": "T03 · tutor, ESL",
-                  "text": "Let me see what they got wrong this week and I'll build the lesson around it."
-                },
-                {
-                  "who": "T01 · teacher, Spanish",
-                  "text": "If I could assign the conversation topic, I'd use it tomorrow."
-                },
-                {
-                  "who": "T02 · teacher, Japanese",
-                  "text": "Thirty students. I need to see the class, not log in as each of them."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "nuance-control",
-          "insight": "Translation tools do not give control over nuance",
-          "groups": [
-            {
-              "title": "It picks a meaning and won't say which",
-              "notes": [
-                {
-                  "who": "P27 · Korean, 25",
-                  "text": "if a word has two meanings it just picks one?? and i never find out which one it went with"
-                },
-                {
-                  "who": "P02 · Japanese, 41",
-                  "text": "There is no way to say: I mean this sense of the word, not that one."
-                },
-                {
-                  "who": "P24 · Spanish, 31",
-                  "text": "I wanted 'left' as in direction. It gave me 'left' as in departed. Same word, opposite message."
-                }
-              ]
-            },
-            {
-              "title": "Gender it cannot know",
+              "title": "No control over meaning",
               "notes": [
                 {
                   "who": "P14 · Arabic",
                   "text": "I can't tell it I'm speaking to a woman. Or to my manager. It doesn't ask."
                 },
                 {
-                  "who": "P22 · Arabic",
-                  "text": "The verb changes depending on who I am. The tool guesses, and it guesses wrong about half the time."
+                  "who": "P27 · Korean, 25",
+                  "text": "if a word has two meanings it just picks one?? and i never find out which one it went with"
                 },
                 {
-                  "who": "P26 · German, work",
-                  "text": "Formal or informal is not a detail in German. It is the whole tone of the message."
+                  "who": "P01 · Spanish, teacher",
+                  "text": "Students need to see the alternatives and choose between them. Being handed a single answer teaches nothing."
                 }
               ]
             }
           ]
         },
         {
-          "id": "tool-switching",
-          "insight": "Multi-tool workflows create too much friction",
+          "id": "scripts",
+          "insight": "Unfamiliar scripts add a second barrier",
           "groups": [
             {
-              "title": "Copy, switch, paste, switch back",
-              "notes": [
-                {
-                  "who": "P10 · Thai",
-                  "text": "Every time, I copy it into a second app just to read it out loud. Every single time."
-                },
-                {
-                  "who": "P19 · Spanish, 28",
-                  "text": "Four taps to say one sentence. I counted."
-                },
-                {
-                  "who": "P03 · Spanish, 19",
-                  "text": "by the time ive gone to translate and come back the conversation moved on"
-                }
-              ]
-            },
-            {
-              "title": "The moment passes",
-              "notes": [
-                {
-                  "who": "P17 · Hindi, 30",
-                  "text": "If it takes thirty seconds I just write it in English instead. Every time."
-                },
-                {
-                  "who": "P11 · Italian",
-                  "text": "The friction is small. It's also constant, which makes it big."
-                },
-                {
-                  "who": "P25 · Portuguese, 27",
-                  "text": "I want it where I'm already typing, not one app away."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "translation-trust",
-          "insight": "Translators don't have trust mechanisms",
-          "groups": [
-            {
-              "title": "No way to know if it landed",
-              "notes": [
-                {
-                  "who": "P08 · Italian, 38",
-                  "text": "I send it and hope. That's the whole process."
-                },
-                {
-                  "who": "P21 · Japanese",
-                  "text": "It always looks confident. That's the problem, it looks exactly as confident when it's wrong."
-                },
-                {
-                  "who": "P09 · Arabic, 36",
-                  "text": "I would trust it more if it told me when it was unsure."
-                }
-              ]
-            },
-            {
-              "title": "And no way to fix it",
-              "notes": [
-                {
-                  "who": "P24 · Spanish, 31",
-                  "text": "Even when I can tell something is off, there's nothing I can do except send it anyway."
-                },
-                {
-                  "who": "P02 · Japanese, 41",
-                  "text": "Show me it translated back. Then at least I can judge it myself."
-                },
-                {
-                  "who": "P15 · Spanish, 38",
-                  "text": "I know enough to spot a bad one. I don't know enough to repair it."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "unfamiliar-scripts",
-          "insight": "Unfamiliar scripts add a barrier for beginners",
-          "groups": [
-            {
-              "title": "I can't read it back",
+              "title": "Can't read it yet",
               "notes": [
                 {
                   "who": "P06 · Japanese",
                   "text": "I can't read Japanese yet, but I still want to practice. It's so annoying that I can't get romaji from google translate."
                 },
                 {
-                  "who": "P22 · Arabic",
-                  "text": "I can't even sound it out. I'm staring at shapes."
-                },
-                {
                   "who": "P16 · Korean, 31",
                   "text": "The alphabet alone set me back months before I could say anything at all."
+                },
+                {
+                  "who": "P22 · Arabic",
+                  "text": "I can't even sound it out. I'm staring at shapes."
                 }
               ]
             },
             {
-              "title": "Let me start before I'm literate",
+              "title": "Wanting in before literacy",
               "notes": [
                 {
                   "who": "P10 · Thai",
@@ -2489,88 +2173,128 @@
                   "text": "put the kana and the romaji together and honestly i'd learn both at once"
                 },
                 {
-                  "who": "P20 · Vietnamese, 21",
-                  "text": "i dont want to wait until i can read to start talking"
+                  "who": "P13 · Hindi",
+                  "text": "Every time, I copy it into a second app just to read it out loud. Every single time."
                 }
               ]
             }
           ]
         },
         {
-          "id": "code-switching",
-          "insight": "Apps don't always provide same-language corrections",
+          "id": "teachers",
+          "insight": "Language apps don’t leverage teachers",
           "groups": [
             {
-              "title": "I know half the sentence already",
+              "title": "Two separate worlds",
               "notes": [
                 {
-                  "who": "P12 · Mandarin, 31",
-                  "text": "I can write most of it. I need help with one clause, not the whole message."
+                  "who": "P17 · Spanish",
+                  "text": "The apps I use are completely isolated from my language teacher, it feels like two completely separate worlds."
                 },
                 {
-                  "who": "P25 · Portuguese, 27",
-                  "text": "I want to use what I know. Translating the whole thing takes that away from me."
+                  "who": "P24 · French, 20",
+                  "text": "my tutor has no clue what i did in the app this week"
                 },
                 {
-                  "who": "P03 · Spanish, 19",
-                  "text": "i type half spanish half english all the time and nothing handles that"
+                  "who": "P31 · German",
+                  "text": "I bring my mistakes to the lesson written on a scrap of paper, like it's 1995."
                 }
               ]
             },
             {
-              "title": "It translates what didn't need translating",
+              "title": "What teachers say they are missing",
               "notes": [
                 {
-                  "who": "P24 · Spanish, 31",
-                  "text": "I wrote it in Spanish on purpose and it 'helpfully' rewrote the lot."
+                  "who": "T02 · teacher, Spanish",
+                  "text": "I would love to know what they actually struggle with between our lessons."
                 },
                 {
-                  "who": "P17 · Hindi, 30",
-                  "text": "Just tell me if what I wrote was right. Don't replace it."
+                  "who": "T01 · teacher, Japanese",
+                  "text": "They arrive having practised all week and I can see none of it. I'm guessing every time."
                 },
                 {
-                  "who": "P26 · German, work",
-                  "text": "A correction and a translation are different things. It only does one of them."
+                  "who": "T03 · teacher, French",
+                  "text": "If I could set something inside the app they're already using, I'd use it tomorrow."
                 }
               ]
             }
           ]
         },
         {
-          "id": "free-translation",
-          "insight": "Translation has become a free utility",
+          "id": "community",
+          "insight": "Large community without structure",
           "groups": [
             {
-              "title": "Why would I pay for translation",
+              "title": "Same conversation, over and over",
+              "notes": [
+                {
+                  "who": "P20 · Spanish",
+                  "text": "Having access to other learners is great, but I keep having the same conversations and I don't know if I'm really growing."
+                },
+                {
+                  "who": "P25 · Korean, 23",
+                  "text": "it's always 'where are you from' 'how long have you studied' every single time"
+                },
+                {
+                  "who": "P28 · Italian",
+                  "text": "I have had the same first message, more or less word for word, about a hundred times now."
+                }
+              ]
+            },
+            {
+              "title": "Nothing to aim at",
               "notes": [
                 {
                   "who": "P19 · Spanish, 28",
-                  "text": "Google does this for nothing. That's my baseline, fair or not."
+                  "text": "There's no goal. You chat until somebody stops replying."
                 },
                 {
-                  "who": "P13 · Russian, 45",
-                  "text": "DeepL is free and good. You are not competing with nothing, you are competing with free and good."
+                  "who": "P11 · Italian",
+                  "text": "Nobody corrects me. So I never find out what I'm getting wrong — I just get more fluent at my own mistakes."
                 },
                 {
-                  "who": "P20 · Vietnamese, 21",
-                  "text": "paying for translate feels like paying for a calculator"
+                  "who": "P07 · Korean",
+                  "text": "I'd stick with it if it felt like it was building towards something."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "friction",
+          "insight": "Switching between tools creates too much friction",
+          "groups": [
+            {
+              "title": "Too many steps for one message",
+              "notes": [
+                {
+                  "who": "P05 · Mandarin",
+                  "text": "Messages, translator, back to messages. For one reply."
+                },
+                {
+                  "who": "P23 · French, 17",
+                  "text": "by the time ive translated it theyve already moved on to something else"
+                },
+                {
+                  "who": "P15 · Portuguese",
+                  "text": "Copy, paste, switch, paste, switch back. That is the process for a single sentence, and I do it maybe forty times a day."
                 }
               ]
             },
             {
-              "title": "What would make it worth it",
+              "title": "Reading what you receive is just as bad",
               "notes": [
                 {
-                  "who": "P09 · Arabic, 36",
-                  "text": "If it taught me something, that's different. Translation alone, no."
+                  "who": "P12 · Spanish, 34",
+                  "text": "I translate what they sent, then re-translate what I wrote, just to check it didn't change on me."
                 },
                 {
-                  "who": "P16 · Japanese, 23",
-                  "text": "I'd pay for the part that remembers what I got wrong. Not for the translating."
+                  "who": "P02 · Japanese, 41",
+                  "text": "I lose the thread entirely, because half the conversation is sitting in a different app."
                 },
                 {
-                  "who": "P23 · French, 44",
-                  "text": "Charge me for the learning. The translation should just be how it works."
+                  "who": "P26 · German, work",
+                  "text": "Eventually I stopped replying in German. English was simply less work, and that's the whole problem."
                 }
               ]
             }
@@ -5303,7 +5027,7 @@
                 "type": "element",
                 "variant": "quotes-link",
                 "data": {
-                  "cluster": "real-conversations"
+                  "cluster": ""
                 }
               },
               {
@@ -5337,25 +5061,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "aimless-chats"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "aimless-chats",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Offer structured partner activities within chats and use data to generate personalized study guides."
               }
             ],
@@ -5367,31 +5090,30 @@
             "variant": "card-numbered",
             "data": {
               "num": "Insight 03",
-              "title": "Bad quality and awkward translations create obstacles in language practice.",
+              "title": "Bad quality and awkward translations create obstacles in language practice",
               "desc": "Learners with access to native speakers in their personal lives don't engage with their language for fear of making mistakes, even when using translators."
             },
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "awkward-translations"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "awkward-translations",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Use an LLM to understand the user's intention and produce a more reliable translation."
               }
             ],
@@ -5403,32 +5125,31 @@
             "variant": "card-numbered",
             "data": {
               "num": "Insight 04",
-              "title": "Chat partners are not always available when people want to practice.",
+              "title": "Chat partners are not always available when people want to practice",
               "desc": "Schedules don't always align, so a single chat session doesn't always give users rich back and forth conversations."
             },
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "partner-availability"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "partner-availability",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
-                "text": "Offer a 24/7 chat option that doesn't rely on other users, but instead leverages AI."
+                "style": "eyebrow",
+                "text": "Offer an AI chat feature that allows users to practice 24/7."
               }
             ],
             "stack": true
@@ -5445,25 +5166,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "target-language-time"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "target-language-time",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Flip the community model from finding native speakers to finding students with shared language goals."
               }
             ]
@@ -5474,31 +5194,30 @@
             "variant": "card-numbered",
             "data": {
               "num": "Insight 06",
-              "title": "Learners have to re-translate to remember previous discussion topics.",
-              "desc": "Resetting context with additional translations is time intensive and tedious."
+              "title": "Resetting context with additional translations is time intensive and tedious",
+              "desc": "In chats, learners have to re-translate to remember previous discussion topics."
             },
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "re-translating"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "re-translating",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Allow users to quickly see translations of each sent and received message in their native language."
               }
             ],
@@ -5510,31 +5229,30 @@
             "variant": "card-numbered",
             "data": {
               "num": "Insight 07",
-              "title": "Structure is restrictive rather than empowering",
+              "title": "Too much structure is restrictive rather than empowering",
               "desc": "Guided systems are appreciated for understanding progression, but they often ignore the topics that motivate the user."
             },
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "restrictive-structure"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "restrictive-structure",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Combine a learning path, for clear direction, with flexibility, for freedom to pursue interests."
               }
             ]
@@ -5739,25 +5457,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "teachers-excluded"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "teachers-excluded",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Enable teachers to connect to their students' accounts, assign activities, view progress, and create custom chats."
               }
             ],
@@ -5770,7 +5487,7 @@
               "eyebrow": "Recommendation 01",
               "text": "fjkdsla;f jkdsla'f",
               "num": "Insight 09",
-              "title": "Translation tools do not give control over nuance.",
+              "title": "Translation tools do not give control over nuance",
               "desc": "Translation tools lack the ability to clarify intention and context, including choosing homographs and setting gender."
             },
             "style": "h4",
@@ -5778,25 +5495,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "nuance-control"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "nuance-control",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Offer translation controls for speaker/recipient/subject gender and homographs, when detected."
               }
             ],
@@ -5814,25 +5530,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "tool-switching"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "tool-switching",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Simplify the translation workflow to one additional step within the messaging app."
               }
             ],
@@ -5844,31 +5559,30 @@
             "variant": "card-numbered",
             "data": {
               "num": "Insight 11",
-              "title": "Translators don't have trust mechanisms",
-              "desc": "Users don't know when they're getting an awkward or inaccurate translation and they have no way of correcting it."
+              "title": "Users don't know how to trust translators",
+              "desc": "Tools don't tell you when they're producing an awkward or inaccurate translation and they offer no way correct it."
             },
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "translation-trust"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "translation-trust",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Allow users to check 'intention alignment' with a reverse translation and make edits here that update the original translation."
               }
             ],
@@ -5887,25 +5601,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "unfamiliar-scripts"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "unfamiliar-scripts",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Allow users to enable romanized translations so they can read in a familiar script."
               }
             ]
@@ -5922,25 +5635,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "code-switching"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "code-switching",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Accept mixed native & target language inputs and dynamically produce either a correction or translation."
               }
             ],
@@ -5958,25 +5670,24 @@
             "inside": [
               {
                 "type": "element",
-                "variant": "quotes-link",
-                "data": {
-                  "cluster": "free-translation"
-                }
-              },
-              {
-                "type": "element",
                 "variant": "spacer",
                 "data": {
+                  "cluster": "free-translation",
                   "height": "32"
                 }
               },
               {
                 "type": "heading",
+                "variant": "spacer",
+                "data": {
+                  "height": "32"
+                },
                 "style": "eyebrow",
                 "text": "Product Response"
               },
               {
                 "type": "paragraph",
+                "style": "eyebrow",
                 "text": "Create an educational system where translation is only part of the value."
               }
             ]
