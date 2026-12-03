@@ -36,6 +36,14 @@ import type {
  * already taken on the current line drops to the next by itself, which is what
  * gives Target and Major Disruption their staircase with no line bookkeeping
  * in the content.
+ *
+ * That placement is `dense`, so every cell rides as high in its row as its
+ * columns allow. The default is sparse: once the grid has filled as far as
+ * column five it will not go back for a cell in column three, so a cell sat a
+ * line lower than its neighbours purely because of the order it happened to be
+ * added in -- which reads, wrongly, as a statement about the board. Dense
+ * backfills, and a cell drops a line only when something is genuinely in the
+ * way of it.
  */
 
 const BASE = 'arcatext.strategyCanvas';
@@ -367,7 +375,7 @@ function Canvas({ data, editing }: { data: StrategyCanvas; editing: boolean }) {
               ref={(el) => {
                 fields.current[ri] = el;
               }}
-              className="grid flex-1 gap-2 [grid-auto-flow:row]"
+              className="grid flex-1 gap-2 [grid-auto-flow:row_dense]"
               style={{ gridTemplateColumns: `repeat(${count}, minmax(0,1fr))` }}
             >
               {row.kind === 'columns'
