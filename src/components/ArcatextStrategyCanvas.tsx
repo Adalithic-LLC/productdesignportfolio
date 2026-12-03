@@ -268,8 +268,6 @@ function Canvas({ data, editing }: { data: StrategyCanvas; editing: boolean }) {
 
   return (
     <div style={{ minWidth }}>
-      <CanvasHeader data={data} />
-
       <div className="space-y-2 rounded-2xl border border-border/60 bg-background/40 p-4">
         {editing && (
           <div className="flex gap-3">
@@ -621,57 +619,6 @@ function openCells(lines: boolean[][], count: number) {
     if (l >= 0) out.push({ line: l, col: c });
   }
   return out;
-}
-
-function CanvasHeader({ data }: { data: StrategyCanvas }) {
-  return (
-    <div className="mb-6 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] gap-6">
-      <div>
-        <Editable
-          as="div"
-          path={`${BASE}.optimizedForTitle`}
-          className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent"
-        />
-        <ul className="space-y-1">
-          {(data.optimizedFor ?? []).map((_, i) => (
-            <li key={i} className="flex gap-2 text-[13px] text-muted-foreground">
-              <span className="text-accent/70">•</span>
-              <Editable as="span" multiline path={`${BASE}.optimizedFor.${i}`} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <Editable
-          as="div"
-          path={`${BASE}.vpTitle`}
-          className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent"
-        />
-        {(data.vp ?? []).map((_, i) => (
-          <Editable
-            key={i}
-            as="p"
-            multiline
-            path={`${BASE}.vp.${i}`}
-            className="mb-2 text-[13px] leading-relaxed text-muted-foreground"
-          />
-        ))}
-      </div>
-      <div>
-        <Editable
-          as="div"
-          path={`${BASE}.storeTitle`}
-          className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent"
-        />
-        <Editable
-          as="p"
-          multiline
-          path={`${BASE}.store`}
-          className="text-[13px] leading-relaxed text-muted-foreground"
-        />
-      </div>
-    </div>
-  );
 }
 
 /** Full-screen copy. Escape closes it and the page behind keeps its place,
