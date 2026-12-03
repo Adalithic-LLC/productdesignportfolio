@@ -11,7 +11,7 @@ import { useFullBleed } from '@/lib/useFullBleed';
 import { Mark } from '@/components/BrandMark';
 import RewordOptionScreen, { OPTION_SCREENS, type OptionScreen } from '@/components/RewordOptionScreen';
 import { PromptArchitecture } from '@/components/PromptArchitecture';
-import { QuoteLinkElement, QuoteNotesElement } from '@/components/QuoteBoard';
+import { CardQuotesButton, QuoteLinkElement, QuoteNotesElement } from '@/components/QuoteBoard';
 import { MARK_KEYS } from '@/lib/brandMarks';
 import { cn } from '@/lib/utils';
 import type { ProseBlock, ProseItem } from './proseBlocks';
@@ -762,7 +762,12 @@ export const ELEMENTS: ElementDef[] = [
       const F = makeField(ctx);
       return (
         <div className="rounded-2xl bg-muted/40 p-6 lg:p-8">
-          <F field="num" as="span" className="text-sm font-mono text-primary/70" />
+          {/* The card's own controls sit on the number's line, in the corner,
+              rather than in the body between the finding and the response. */}
+          <div className="flex items-start justify-between gap-3">
+            <F field="num" as="span" className="text-sm font-mono text-primary/70" />
+            <CardQuotesButton path={ctx.path} />
+          </div>
           <F field="title" as="h3" className="text-lg lg:text-xl font-semibold mt-2 mb-3" />
           <F field="desc" as="p" multiline className="text-sm text-muted-foreground leading-relaxed" />
           <ElementSlot ctx={ctx} />

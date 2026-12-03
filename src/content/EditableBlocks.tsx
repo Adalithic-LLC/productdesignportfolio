@@ -650,36 +650,29 @@ function SeamGroup({
               </Fragment>
             );
           }
+          /* A hidden part leaves no trace here. The dashed "Hidden -- visitors
+             do not see this part" placeholder it used to leave was useful
+             while one or two parts were off; a section whose markup has been
+             replaced wholesale by inserted blocks turned into a column of
+             them, and editing around that is worse than not seeing what is
+             already not there. Move mode still lists every part, hidden ones
+             included, with the eye to bring one back -- which is where
+             rearranging the page belongs anyway. */
+          if (isHidden) return <Fragment key={key}>{slot}</Fragment>;
           return (
             <Fragment key={key}>
               {slot}
               <div data-part={`${prefix}.${key}`} className="relative">
-                {isHidden ? (
-                  <div className="flex items-center gap-2 rounded-lg border border-dashed border-border/70 px-3 py-2 text-xs text-muted-foreground">
-                    <span className="flex-1">Hidden — visitors do not see this part.</span>
-                    <button
-                      type="button"
-                      onClick={() => setPartHidden(prefix, key, false)}
-                      aria-label="Bring this part back"
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-border/70 bg-background/90 transition hover:border-primary/60 hover:text-foreground"
-                    >
-                      <Eye className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    {part(key)}
-                    <button
-                      type="button"
-                      onClick={() => setPartHidden(prefix, key, true)}
-                      title="Remove this from the page"
-                      aria-label="Remove this from the page"
-                      className="absolute -left-8 top-0.5 z-20 flex h-6 w-6 items-center justify-center rounded-md border border-border/60 bg-background/90 text-muted-foreground opacity-70 shadow-sm transition hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive hover:opacity-100"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </>
-                )}
+                {part(key)}
+                <button
+                  type="button"
+                  onClick={() => setPartHidden(prefix, key, true)}
+                  title="Remove this from the page"
+                  aria-label="Remove this from the page"
+                  className="absolute -left-8 top-0.5 z-20 flex h-6 w-6 items-center justify-center rounded-md border border-border/60 bg-background/90 text-muted-foreground opacity-70 shadow-sm transition hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive hover:opacity-100"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
               </div>
             </Fragment>
           );

@@ -79,20 +79,25 @@ const norm = (s: string) =>
  * right without being asked, and `cluster` in the button's own data overrides
  * it when it is wrong.
  */
-export function clusterForPath(
-  content: { arcatext: { quoteBoard?: { clusters: { id: string; insight: string }[] } } },
-  path: string | null
-): string | null {
-  const clusters = content.arcatext.quoteBoard?.clusters ?? [];
-  if (!clusters.length || !path) return null;
+type BoardContent = {
+  arcatext: { quoteBoard?: { clusters: { id: string; insight: string }[] } };
+};
 
-  const owner = path.replace(/\.inside\.\d+$/, '');
-  if (owner === path) return null;
-  const block = owner.split('.').reduce<unknown>((acc, k) => {
+/** The block at a content path, or undefined if nothing is there. */
+function blockAt(content: unknown, path: string): Record<string, unknown> | undefined {
+  const node = path.split('.').reduce<unknown>((acc, k) => {
     if (acc == null || typeof acc !== 'object') return undefined;
     return (acc as Record<string, unknown>)[k];
-  }, content as unknown);
-  const data = (block as { data?: Record<string, string> } | undefined)?.data ?? {};
+  }, content);
+  return node && typeof node === 'object' ? (node as Record<string, unknown>) : undefined;
+}
+
+/** The cluster an insight card is about, matched from the card's own words. */
+export function clusterForCard(content: BoardContent, cardPath: string): string | null {
+  const clusters = content.arcatext.quoteBoard?.clusters ?? [];
+  if (!clusters.length) return null;
+  const block = blockAt(content, cardPath);
+  const data = (block?.data as Record<string, string> | undefined) ?? {};
   const title = norm(data.title || data.text || data.desc || '');
   if (!title) return null;
 
@@ -113,6 +118,43 @@ export function clusterForPath(
     if (score > (best?.score ?? 0)) best = { id: c.id, score };
   }
   return best && best.score >= 2 ? best.id : null;
+}
+
+/** The same, from the path of a button sitting in that card's `inside` slot. */
+export function clusterForPath(content: BoardContent, path: string | null): string | null {
+  if (!path) return null;
+  const owner = path.replace(/\.inside\.\d+$/, '');
+  if (owner === path) return null;
+  return clusterForCard(content, owner);
+}
+
+/**
+ * The quotes button in a card's own top-right corner.
+ *
+ * The button used to sit in the card's body, where the quotes-link block that
+ * carries it was dropped -- between the finding and the product response, so
+ * it split the card in two and every card lost a line to a control. A corner
+ * is where a card's own affordances belong, and the body reads straight
+ * through again.
+ *
+ * It is driven by that same block: a card with no quotes-link gets no button,
+ * and the id typed into the block still overrides the match. So the card the
+ * button names and the place it is drawn stay one thing.
+ */
+export function CardQuotesButton({ path, className }: { path: string | null; className?: string }) {
+  const { content, isAdmin } = useContent();
+  const { available } = useQuoteBoard();
+  if (!path || !available) return null;
+  const inside = blockAt(content, path)?.inside;
+  const link = Array.isArray(inside)
+    ? (inside as Record<string, unknown>[]).find((b) => b?.variant === 'quotes-link')
+    : undefined;
+  if (!link) return null;
+  const typed = ((link.data as Record<string, string> | undefined)?.cluster ?? '').trim();
+  const id = typed || clusterForCard(content, path) || '';
+  /* In admin the block's own delete and width buttons own the corner out to
+     64px from the card's wrapper; the card's padding covers 24 of that. */
+  return <QuoteBoardLink clusterId={id} className={cn('mt-0', isAdmin && 'mr-11', className)} />;
 }
 
 export function QuoteBoardProvider({ children }: { children: ReactNode }) {
@@ -181,7 +223,7 @@ export function QuoteBoardLink({
       )}
     >
       <MessageSquareQuote className="h-3.5 w-3.5" />
-      What people said
+      Quotes
       <span className="font-mono opacity-70">{count}</span>
     </button>
   );
@@ -211,7 +253,7 @@ export function QuoteLinkElement({
     return (
       <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary">
         <MessageSquareQuote className="h-3.5 w-3.5" />
-        What people said
+        Quotes
       </span>
     );
   }
@@ -225,9 +267,17 @@ export function QuoteLinkElement({
       ? `Opens the “${cluster.insight}” column.${typed ? ' Set here.' : ' Matched from the card above — type an id here to override it.'}`
       : `Nothing matched the card above. Type one of: ${(board?.clusters ?? []).map((c) => c.id).join(', ')}`;
 
+  /* The button itself is drawn by the card, in its corner. This block stays
+     where it was dropped as the thing that puts it there -- in admin as the
+     id chip that says which column it opens, and for a visitor as nothing at
+     all. Outside a card there is no corner to move to, so it keeps the
+     button. */
+  const inCard = !!path && /\.inside\.\d+$/.test(path);
+  if (inCard && !isAdmin) return null;
+
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <QuoteBoardLink clusterId={cluster?.id} className="mt-0" />
+      {!inCard && <QuoteBoardLink clusterId={cluster?.id} className="mt-0" />}
       {isAdmin && (
         <span
           title={hint}
@@ -676,8 +726,8 @@ function QuoteBoardModal({
                     key={cluster.id || ci}
                     data-cluster={cluster.id}
                     className={cn(
-                      'flex w-[320px] shrink-0 flex-col rounded-xl border border-border/50 bg-muted/30 p-4 transition-shadow duration-500',
-                      lit === cluster.id && 'ring-2 ring-primary ring-offset-2 ring-offset-card'
+                      'flex w-[320px] shrink-0 flex-col rounded-xl border border-border/50 bg-muted/30 p-4',
+                      lit === cluster.id && 'cluster-lit'
                     )}
                   >
                     <div className="mb-3 flex items-start gap-2">

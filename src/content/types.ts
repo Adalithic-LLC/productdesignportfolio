@@ -527,16 +527,21 @@ export interface ArcatextContent {
     titleHighlight: string;
     statsLabel: string;
     stats: { value: string; label: string }[];
+    /* Prose, so `ProseItem[]` rather than `string[]`: these run through
+       `Paragraphs`, and the moment an admin restyles one of them -- or the
+       editor saves a plain string back as a typed paragraph, which it does --
+       the entry stops being a bare string. The narrower type was only ever
+       true of the seed content. */
     discoveryTitle: string;
-    discovery: string[];
+    discovery: ProseItem[];
     synthesisTitle: string;
-    synthesis: string[];
+    synthesis: ProseItem[];
     directionalTitle: string;
     directionalInsights: ArcatextInsight[];
     soWhatLabel: string;
     soWhatLead: string;
     soWhatHighlight: string;
-    soWhat: string[];
+    soWhat: ProseItem[];
     insightToResponseTitle: string;
     productResponses: ArcatextResponse[];
   };
