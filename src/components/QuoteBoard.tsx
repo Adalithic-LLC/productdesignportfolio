@@ -451,11 +451,15 @@ function QuoteBoardModal({
   const [view, setView] = useState<{ x: number; y: number; z: number }>({ x: 0, y: 0, z: 1 });
   const pan = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
   const [panning, setPanning] = useState(false);
+  /* Set the moment the reader moves the board themselves, so the settling
+     re-fit below never pulls it back out from under them. */
+  const touched = useRef(false);
 
   const clampZoom = (z: number) => Math.min(2, Math.max(0.25, z));
 
   /* Zoom about a point, so the thing under the cursor stays under it. */
   const zoomAt = useCallback((factor: number, cx?: number, cy?: number) => {
+    touched.current = true;
     const box = scroller.current?.getBoundingClientRect();
     setView((v) => {
       const z = clampZoom(v.z * factor);
@@ -471,6 +475,7 @@ function QuoteBoardModal({
      it -- how many columns, how long each one runs -- is the first thing
      worth seeing. */
   const fit = useCallback(() => {
+    touched.current = false;
     const box = scroller.current?.getBoundingClientRect();
     const inner = canvas.current;
     if (!box || !inner) return;
@@ -481,31 +486,73 @@ function QuoteBoardModal({
     setView({ z, x: (box.width - w * z) / 2, y: Math.max(16, (box.height - h * z) / 2) });
   }, []);
 
+  /* Wheel and pinch are handled natively rather than through React, because
+     the browser's own page zoom has to be cancelled and React's wheel
+     listener is passive -- `preventDefault` there is ignored, and a pinch
+     over the board would zoom the whole page behind it.
+
+     A trackpad pinch arrives as a wheel with ctrlKey set; a plain wheel moves
+     the wall the way it would scroll a page. */
+  useEffect(() => {
+    const el = scroller.current;
+    if (!open || !el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      touched.current = true;
+      const box = el.getBoundingClientRect();
+      if (e.ctrlKey || e.metaKey) {
+        zoomAt(Math.exp(-e.deltaY / 220), e.clientX - box.left, e.clientY - box.top);
+      } else {
+        setView((v) => ({ ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [open, zoomAt]);
+
+  /* Safari sends these for a pinch instead of a ctrl-wheel, and zooms the
+     page if nobody objects. */
+  useEffect(() => {
+    if (!open) return;
+    const stop = (e: Event) => e.preventDefault();
+    document.addEventListener('gesturestart', stop);
+    document.addEventListener('gesturechange', stop);
+    document.addEventListener('gestureend', stop);
+    return () => {
+      document.removeEventListener('gesturestart', stop);
+      document.removeEventListener('gesturechange', stop);
+      document.removeEventListener('gestureend', stop);
+    };
+  }, [open]);
+
   /* Opened on the whole wall, so its shape is the first thing seen. A deep
      link overrides this a frame later with the column it names. */
   useEffect(() => {
     if (!open) return;
-    const t = window.setTimeout(fit, 20);
-    return () => window.clearTimeout(t);
+    touched.current = false;
+    const first = window.setTimeout(fit, 20);
+    /* Measured again once the web fonts have landed: a column's height moves
+       when the type does, and a fit taken before that leaves the wall either
+       cropped or adrift. */
+    const settle = window.setTimeout(() => {
+      if (!touched.current) fit();
+    }, 240);
+    return () => {
+      window.clearTimeout(first);
+      window.clearTimeout(settle);
+    };
   }, [open, fit]);
 
   /* Moved to, then lit for a beat: the board is wide, and arriving at the
      right cluster with nothing to say so reads as having arrived at the top. */
   useEffect(() => {
     if (!open || !focusId) return;
-    const t = window.setTimeout(() => {
-      const el = canvas.current?.querySelector<HTMLElement>(`[data-cluster="${focusId}"]`);
-      const box = scroller.current?.getBoundingClientRect();
-      /* Put the column at the left edge rather than the middle: a column is
-         tall and narrow, and centring it wastes the half of the window the
-         next one would have filled. */
-      if (el && box) {
-        const z = 1;
-        setView({ z, x: 24 - el.offsetLeft * z, y: 16 });
-      }
-      setLit(focusId);
-    }, 30);
-    const off = window.setTimeout(() => setLit(null), 1800);
+    /* Lit, not flown to. The board opens showing every note, because the
+       first thing worth seeing is how much there is and how it was sorted;
+       jumping to one column at reading size threw that away and left the
+       reader somewhere in the middle of a wall they had not seen. */
+    const t = window.setTimeout(() => setLit(focusId), 60);
+    const off = window.setTimeout(() => setLit(null), 3200);
     return () => {
       window.clearTimeout(t);
       window.clearTimeout(off);
@@ -581,16 +628,6 @@ function QuoteBoardModal({
               can still be taken in whole and then looked at closely. */}
           <div
             ref={scroller}
-            onWheel={(e) => {
-              /* Pinch on a trackpad arrives as a wheel with ctrlKey set; a
-                 plain wheel scrolls the wall the way it would scroll a page. */
-              const box = e.currentTarget.getBoundingClientRect();
-              if (e.ctrlKey || e.metaKey) {
-                zoomAt(Math.exp(-e.deltaY / 220), e.clientX - box.left, e.clientY - box.top);
-              } else {
-                setView((v) => ({ ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
-              }
-            }}
             onPointerDown={(e) => {
               /* Dragging the wall is for the wall. A note being edited, a
                  button, or a link keeps its own pointer. */
@@ -598,6 +635,7 @@ function QuoteBoardModal({
               if (t.closest('button, a, [contenteditable="true"]')) return;
               if (e.button !== 0 && e.button !== 1) return;
               e.currentTarget.setPointerCapture(e.pointerId);
+              touched.current = true;
               pan.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
               setPanning(true);
             }}
