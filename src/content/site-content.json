@@ -516,7 +516,7 @@
       "status": "In development",
       "eyebrow": "Project Overview",
       "title": "Arcatext",
-      "tagline": "User-driven language learning with just enough structure.",
+      "tagline": "User-driven language learning with adaptive structure.",
       "subhead": [],
       "subtitle": "A user-driven language learning system leveraging a translation keyboard & study guide turning real conversations into language practice, with features that provide control and insight.",
       "siteUrl": "https://adalithic.com",
@@ -1972,14 +1972,10 @@
       "titleLead": "What is",
       "titleHighlight": "Arcatext?",
       "intro": [
-        "Arcatext is a language learning app that offers a range of text-based learning activities, including peer-chats, AI-chats, and creative writing.",
+        "Arcatext is a language learning app that offers text-based activities via a primary app, and translation in 3rd party apps via a keyboard extension.",
         {
           "type": "paragraph",
-          "text": "The overarching goal is offering flexible and user-driven learning over a single generic path while retaining lighter structure and a pedagogical point of view."
-        },
-        {
-          "type": "paragraph",
-          "text": "The basic architecture is an app that hosts writing activities and the learning community, and a custom keyboard where value extends to 3rd party messaging apps."
+          "text": "The vision is to create a user-driven learning experience, instead of one-size-fits-all path."
         }
       ],
       "productTypeLabel": "Product type",
@@ -1995,8 +1991,8 @@
       ],
       "readingWritingTitle": "Learning approach",
       "readingWriting": [
-        "The basics of language learning are reading, writing, speaking, listening, vocabulary, and grammar. While many tools support speaking practice, I found the biggest opportunity in reading, writing, and listening.",
-        "The \"texting conversation\" is the vehicle to deliver value on that learning approach. It gives learners time to pause, reflect, revise, compare, and understand language before responding."
+        "Language learning mostly consists of reading, writing, speaking, listening, vocabulary, and grammar. While many tools support speaking practice, I found the biggest opportunity in reading, writing, and listening.",
+        "\"Texting conversations\" and \"co-authoring\" deliver value on that learning approach. It gives learners time to pause, reflect, revise, compare, and understand language before responding."
       ],
       "roleTitle": "My role",
       "role": [
@@ -2012,7 +2008,7 @@
           "style": "h3",
           "text": "My role"
         },
-        "I led Arcatext as the company founder, product designer, and \"AI-developer\". I took the app from early concept through research, design, implementation, launch, and marketing.",
+        "I led Arcatext as the company founder, product designer, and \"AI-developer\". I took the app from research to concept iteration, design, implementation, launch, and marketing.",
         "My role spanned product strategy, UX architecture, interaction design, AI behavior design, AI-assisted iOS and back-end development, and business formation. I designed and developed 20+ features, supporting systems, and a keyboard performance admin webapp."
       ]
     },
@@ -2468,7 +2464,7 @@
         "Having a greater understanding of which problems to address, the goal of Arcatext was now to close the gap between learning and holding a real conversation.",
         {
           "type": "paragraph",
-          "text": "The strategy required me to decide which problems were highest priority to users and which would lead to long term success for the business."
+          "text": "The strategy required me to decide which problems were highest priority to users and what would lead to long term success for the business."
         },
         {
           "type": "element",
@@ -2556,8 +2552,172 @@
         },
         {
           "type": "element",
-          "variant": "strategy-options",
-          "data": {}
+          "variant": "grid",
+          "data": {
+            "cols": "5",
+            "rows": "1",
+            "width": "full"
+          },
+          "cells": {
+            "r1c1": [
+              {
+                "type": "heading",
+                "style": "h4",
+                "text": "1. Keyboard"
+              },
+              {
+                "type": "element",
+                "variant": "grid",
+                "data": {
+                  "cols": "1",
+                  "rows": "2"
+                },
+                "cells": {
+                  "r1c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Custom keyboard extension with translation features."
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "Pros\nEnables learning value in any 3rd party app, where the user already has chats\nUseful on day one\nSimpler utility, without requiring a pedagogy, lessons, or activities\nNo complex parent app\nFocuses on what users actually want to say\nDifficult for competitors to match performance\n\nCons:\nNo direct competition with language exchange platforms, where most 'texting learners' are\nHigh level of technical development & optimization\nUsers judge typing quality first, learning value second and will abandon if typing is frustrating\nRisk of Apple/Google features making keyboard features obsolete\nMultiple keyboard layouts & autocorrect\nFull access must be enabled in phone settings\nLearning is limited to in the moment translations and personalized study guide\nKeyboards are expected to be free",
+                      "styles": ".bbbbbb..bbbbbbbb"
+                    }
+                  ]
+                }
+              }
+            ],
+            "r1c2": [
+              {
+                "type": "heading",
+                "style": "h4",
+                "text": "2. Community Chat App"
+              },
+              {
+                "type": "element",
+                "variant": "grid",
+                "data": {
+                  "cols": "1",
+                  "rows": "2"
+                },
+                "cells": {
+                  "r1c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Co-learning platform, with guidance and partner activities."
+                    }
+                  ],
+                  "r2c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Pros:\nGives users highly valued human connection\nOpens possibilities for partner activities\nIntegrated automatic or manual translation\nCan rely on default system keyboard\nPartner accountability is a strong retention mechanism\nContent is free and infinite\nAlso serves classes with multiple students\n\nCons:\nRisk of abuse\nRetention and reputation is affected by user behavior\nScams\nContent moderation\nCannot practice outside app\nUseless until enough users join and leverage the community",
+                      "styles": ".bbbbbbb..bbbbbb"
+                    }
+                  ]
+                }
+              }
+            ],
+            "r1c3": [
+              {
+                "type": "heading",
+                "style": "h4",
+                "text": "3. AI Chat App"
+              },
+              {
+                "type": "element",
+                "variant": "grid",
+                "data": {
+                  "cols": "1",
+                  "rows": "2"
+                },
+                "cells": {
+                  "r1c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "AI chats with control over topic, vocabulary, level etc."
+                    }
+                  ],
+                  "r2c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Pros:\n24/7 practice\nUseful on day one\nRemoves the fear of embarrassment\nAccess to range of topics\nDifficulty is fully controllable\nNo moderation or matching\nAble to integrate techniques like spaced repetition\nIntegrated automatic or manual translation\nCan rely on default system keyboard\n\nCons:\nNo human connection\nRisk of AI losing track of chat history\nToken cost to user\nProfit margins decrease with engagement\nOverlap with basic ChatGPT, so value must be clearly differentiated\nAI teaching hallucinations can lead to negative learning outcomes\nCannot practice outside app",
+                      "styles": ".bbbbbbbbb..bbbbbbb"
+                    }
+                  ]
+                }
+              }
+            ],
+            "r1c4": [
+              {
+                "type": "heading",
+                "style": "h4",
+                "text": "4. Creative Writing Platform"
+              },
+              {
+                "type": "element",
+                "variant": "grid",
+                "data": {
+                  "cols": "1",
+                  "rows": "2"
+                },
+                "cells": {
+                  "r2c2": [
+                    {
+                      "type": "element",
+                      "variant": "grid",
+                      "data": {
+                        "cols": "3",
+                        "rows": "1"
+                      }
+                    }
+                  ],
+                  "r1c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Co-authored creative writing with AI."
+                    }
+                  ],
+                  "r2c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Pros:\nWriting is deliberate practice\nOutput accumulates into something personal\nServes intermediate and advanced learners\nOpportunity to write in ways that chats often don't offer (ie. telling a story, giving commands etc)\nCan rely on default system keyboard\n\n\nCons:\nIt can be interpreted as homework\nNo default integrated habit aspect (something pulling you back)\nCannot practice outside app",
+                      "styles": ".bbbbb...bbb"
+                    }
+                  ]
+                }
+              }
+            ],
+            "r1c5": [
+              {
+                "type": "heading",
+                "style": "h4",
+                "text": "5. Structured Solo Activities"
+              },
+              {
+                "type": "element",
+                "variant": "grid",
+                "data": {
+                  "cols": "1",
+                  "rows": "2"
+                },
+                "cells": {
+                  "r1c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Curated chats and texting activities based on the most common vocabulary, with a goals system."
+                    }
+                  ],
+                  "r2c1": [
+                    {
+                      "type": "paragraph",
+                      "text": "Pros:\nServes users who want structure and clear goals\nMeasurable learning outcomes\nCheapest to operate with one translation at time of activity creation (serves all users)\nWorks offline\nDesign for specific types of practice, like manual translation challenges and replying within preset conversations\nControlling what vocabulary is taught creates a real pedagogy\nConnect user activity to vocabulary goals\nCan rely on default system keyboard\n\nCons:\nOccupies the most crowded part of the market\nContent is manually written (or AI assisted) but must be reviewed/approved\nCannot practice outside app",
+                      "styles": ".bbbbbbbb..bbb"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         }
       ],
       "second": [
@@ -4996,19 +5156,19 @@
         "0": [
           {
             "type": "paragraph",
-            "text": "Arcatext started from an observation: people already leverage texting to practice language, but the tools just provide ephemeral translations and facilitate social connections. There are no integrated language education systems based on texting."
+            "text": "Arcatext started from an observation: people already leverage texting to practice language, but the tools are limited to ephemeral translations and social connections."
           },
           {
             "type": "paragraph",
-            "text": "The hypothesis was that texting, a common behavior, could become a powerful learning method."
+            "text": "There are no integrated language education systems based on texting. The hypothesis was that texting, a common behavior, could become a powerful learning method with the right abilities and use of data."
           },
           {
             "type": "paragraph",
-            "text": "People learn languages in many ways: classes, guided and community apps, translators, and self-study. After competitive and market research, I conducted interviews asking about all of it, with a particular interest in real conversations and the writing tools supporting them."
+            "text": "After competitive and market research, I conducted interviews asking about language learning via classes, apps, translators, and self-study. I developed a particular interest in real conversations and the writing tools that support them."
           },
           {
             "type": "paragraph",
-            "text": "I interviewed 31 learners and teachers and asked: What do learners rely on? Where do existing methods break down? What makes conversational practice hard? What do they ideally want from a tool?"
+            "text": "I interviewed 31 learners and teachers and broadly asked: What do learners rely on? Where do existing methods break down? What makes conversational practice hard? What do they ideally want from a tool?"
           },
           {
             "type": "paragraph",
