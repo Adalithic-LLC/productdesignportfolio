@@ -3917,6 +3917,10 @@
         {
           "n": "Phase 10",
           "name": "New phase"
+        },
+        {
+          "n": "Phase 11",
+          "name": "New phase"
         }
       ],
       "rows": [
@@ -3997,6 +4001,11 @@
               "col": 10,
               "span": 1,
               "text": "Freemium"
+            },
+            {
+              "col": 11,
+              "span": 1,
+              "text": "Chinese market penetration"
             }
           ]
         },
@@ -4054,6 +4063,11 @@
               "col": 10,
               "span": 1,
               "text": "Create value for free users and clear pathways & motivations to subscribe"
+            },
+            {
+              "col": 11,
+              "span": 1,
+              "text": "Add qualifying LLM backend for Chinese law to open up market in China"
             }
           ]
         },
