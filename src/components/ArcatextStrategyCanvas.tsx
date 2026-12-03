@@ -31,19 +31,20 @@ import type {
  * by its right edge to cross several. Every string is an `<Editable>` into
  * `arcatext.strategyCanvas`.
  *
- * Cells carry a start column and a width and nothing else; which line of the
- * row they land on is grid auto-placement's business. A cell whose columns are
- * already taken on the current line drops to the next by itself, which is what
- * gives Target and Major Disruption their staircase with no line bookkeeping
- * in the content.
+ * Cells carry a start column and a width and nothing else -- never a line. A
+ * cell whose columns are already taken rides down to the next free line, which
+ * is what gives Target and Major Disruption their staircase with no line
+ * bookkeeping in the content.
  *
- * That placement is `dense`, so every cell rides as high in its row as its
- * columns allow. The default is sparse: once the grid has filled as far as
- * column five it will not go back for a cell in column three, so a cell sat a
- * line lower than its neighbours purely because of the order it happened to be
- * added in -- which reads, wrongly, as a statement about the board. Dense
- * backfills, and a cell drops a line only when something is genuinely in the
- * way of it.
+ * {@link layout} works that out rather than leaving it to the browser, and it
+ * is dense: every cell sits as high in its row as its columns allow. CSS's own
+ * default is sparse -- once the grid has filled as far as column five it will
+ * not go back for a cell in column three -- so a cell could sit a line lower
+ * than its neighbours purely because of the order it happened to be added in,
+ * which reads as a statement about the board when it is an accident.
+ *
+ * Computing it here rather than reading it off the rendered grid is also what
+ * lets the row say where it is *empty*, and so offer those cells.
  */
 
 const BASE = 'arcatext.strategyCanvas';
@@ -319,7 +320,19 @@ function Canvas({ data, editing }: { data: StrategyCanvas; editing: boolean }) {
           </div>
         )}
 
-        {rows.map((row, ri) => (
+        {rows.map((row, ri) => {
+          /* The cell being dragged shows where it would land, not where it
+             still is, so the rest of the row reflows under the pointer. */
+          const placed = (row.bands ?? []).map((band, bi) => {
+            const live =
+              drag && drag.row === ri && drag.band === bi
+                ? { col: drag.col, span: drag.span }
+                : { col: band.col, span: band.span };
+            const col = clamp(live.col || 1, 1, count);
+            return { col, span: clamp(live.span || 1, 1, count - col + 1) };
+          });
+          const lines = layout(placed, count);
+          return (
           <div key={ri} className="flex gap-3">
             {/* Row gutter: the label, and in admin the row's own controls. */}
             <div className="w-[108px] shrink-0 pt-1.5">
@@ -398,19 +411,15 @@ function Canvas({ data, editing }: { data: StrategyCanvas; editing: boolean }) {
                     </div>
                   ))
                 : (row.bands ?? []).map((band, bi) => {
-                    const live =
-                      drag && drag.row === ri && drag.band === bi
-                        ? { col: drag.col, span: drag.span }
-                        : { col: band.col, span: band.span };
-                    const col = clamp(live.col || 1, 1, count);
-                    const span = clamp(live.span || 1, 1, count - col + 1);
+                    const { col, span } = placed[bi];
                     return (
                       <div
                         key={bi}
                         data-band={`${ri}.${bi}`}
                         data-col={col}
                         data-span={span}
-                        style={{ gridColumn: `${col} / span ${span}` }}
+                        data-line={lines.put[bi] + 1}
+                        style={{ gridColumn: `${col} / span ${span}`, gridRow: lines.put[bi] + 1 }}
                         className={cn(
                           'group/band relative rounded-lg border px-3 py-2',
                           TINT[row.tint],
@@ -525,17 +534,20 @@ function Canvas({ data, editing }: { data: StrategyCanvas; editing: boolean }) {
                     );
                   })}
 
-              {/* A click target in each free column, so a cell can be added
-                  where it belongs rather than at the end of the row. */}
+              {/* A click target in every empty cell, so a cell can be added
+                  where it belongs rather than at the end of the row. It comes
+                  and goes with the occupancy: stretch a neighbour across this
+                  column and the plus is gone, shrink it back and the plus is
+                  there again. */}
               {editing &&
                 row.kind !== 'columns' &&
-                freeColumns(row.bands ?? [], count).map((ci) => (
+                openCells(lines.lines, count).map(({ line, col: ci }) => (
                   <button
                     key={`add-${ci}`}
                     type="button"
                     title="Add cell"
                     onClick={() => addBand(ri, ci)}
-                    style={{ gridColumn: `${ci} / span 1` }}
+                    style={{ gridColumn: `${ci} / span 1`, gridRow: line + 1 }}
                     className="flex min-h-[2rem] items-center justify-center rounded-lg border border-dashed border-border/50 text-muted-foreground/50 transition hover:border-primary/50 hover:text-foreground"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden />
@@ -543,7 +555,8 @@ function Canvas({ data, editing }: { data: StrategyCanvas; editing: boolean }) {
                 ))}
             </div>
           </div>
-        ))}
+          );
+        })}
 
         {editing && (
           <div className="flex gap-3 pt-1">
@@ -562,15 +575,52 @@ function Canvas({ data, editing }: { data: StrategyCanvas; editing: boolean }) {
   );
 }
 
-/** Columns with no cell on the row's first line — where a new cell can go. */
-function freeColumns(bands: CanvasBand[], count: number) {
-  const taken = new Set<number>();
-  bands.forEach((b) => {
-    for (let k = 0; k < (b.span || 1); k += 1) taken.add((b.col || 1) + k);
+/**
+ * Where each cell of a row lands, worked out here rather than left to the
+ * browser.
+ *
+ * It is the same dense first-fit the grid would do -- each cell takes the
+ * earliest line its columns are free on -- but having the occupancy in hand is
+ * what lets the row say which cells are *empty*, and a cell is empty per line,
+ * not per column. A column crossed by a stretched cell three lines down is
+ * still an empty cell at the top, and the row has to offer it.
+ */
+function layout(cells: { col: number; span: number }[], count: number) {
+  const lines: boolean[][] = [];
+  const line = (l: number) => {
+    while (lines.length <= l) lines.push(new Array<boolean>(count).fill(false));
+    return lines[l];
+  };
+  line(0);
+  const put = cells.map(({ col, span }) => {
+    for (let l = 0; ; l += 1) {
+      const row = line(l);
+      let fits = true;
+      for (let k = 0; k < span; k += 1) if (row[col - 1 + k]) fits = false;
+      if (!fits) continue;
+      for (let k = 0; k < span; k += 1) row[col - 1 + k] = true;
+      return l;
+    }
   });
-  const free: number[] = [];
-  for (let c = 1; c <= count; c += 1) if (!taken.has(c)) free.push(c);
-  return free;
+  return { lines, put };
+}
+
+/**
+ * One opening per column: the highest empty cell in it.
+ *
+ * Every empty cell could carry a plus, but a cell holds only a column and a
+ * width -- never a line -- so adding one in column three always lands on the
+ * first free line of column three however far down it was asked for. Three
+ * pluses in a column would be three buttons that all do the same thing, so the
+ * column offers the one that tells the truth.
+ */
+function openCells(lines: boolean[][], count: number) {
+  const out: { line: number; col: number }[] = [];
+  for (let c = 1; c <= count; c += 1) {
+    const l = lines.findIndex((row) => !row[c - 1]);
+    if (l >= 0) out.push({ line: l, col: c });
+  }
+  return out;
 }
 
 function CanvasHeader({ data }: { data: StrategyCanvas }) {
