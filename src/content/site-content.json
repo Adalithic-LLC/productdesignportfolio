@@ -3913,6 +3913,10 @@
         {
           "n": "Phase 9",
           "name": "New phase"
+        },
+        {
+          "n": "Phase 10",
+          "name": "New phase"
         }
       ],
       "rows": [
@@ -3988,6 +3992,11 @@
               "col": 9,
               "span": 1,
               "text": "Open source LLM model migration"
+            },
+            {
+              "col": 10,
+              "span": 1,
+              "text": "Freemium"
             }
           ]
         },
@@ -4040,6 +4049,11 @@
               "col": 9,
               "span": 1,
               "text": "Shifting from Open AI token cost to GPU cost with self hosted trained model"
+            },
+            {
+              "col": 10,
+              "span": 1,
+              "text": "Create value for free users and clear pathways & motivations to subscribe"
             }
           ]
         },
