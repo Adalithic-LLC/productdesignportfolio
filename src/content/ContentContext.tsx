@@ -302,7 +302,7 @@ function deepMerge<T>(base: T, override: unknown): T {
   // or removed is honoured; each item it kept falls back to the default's keys.
   if (Array.isArray(base) && Array.isArray(override)) {
     return override.map((item, i) =>
-      i < base.length ? deepMerge(base[i], item) : item
+      item === KEEP ? base[i] : i < base.length ? deepMerge(base[i], item) : item
     ) as unknown as T;
   }
   // A field that became a block list after the draft was saved. The draft still
@@ -328,6 +328,65 @@ function deepMerge<T>(base: T, override: unknown): T {
   }
   // Primitives: take the draft's value when present, else the base.
   return (override === undefined ? base : (override as T));
+}
+
+/**
+ * An array element a draft did not touch.
+ *
+ * An object only has to carry the keys that changed -- the rest come from the
+ * base when it is merged -- but an array is positional, so a draft that wants
+ * to change its third item has to say something about the first two. This is
+ * that something: {@link deepMerge} reads it as "whatever is there now".
+ *
+ * A hole or a `null` cannot do the job: JSON turns a hole into `null`, and a
+ * `null` is a value a merge would honour.
+ */
+const KEEP = '\u0000keep';
+
+/**
+ * What an admin changed, and nothing else.
+ *
+ * A draft used to be a copy of the whole page. That is fine while the bundle
+ * it was taken from is still the live one, and quietly destructive after a
+ * deploy: merged over the new content it puts every old value back, including
+ * every array nobody touched, and saving then commits the lot. The save's own
+ * staleness check does not catch it -- that checks the file has not moved
+ * under this page, and after a reload it has not; the stale part is the draft
+ * being merged on top.
+ *
+ * So a draft records the difference instead. Merged over a newer base it
+ * re-applies the edits and leaves everything else to whatever is current.
+ *
+ * `undefined` means "no change here". An array whose length changed goes
+ * whole, because an insert or a delete moves every index after it and there
+ * is nothing positional left to line up -- the one case still able to carry
+ * old values over, and the case the admin is at least aware of making.
+ */
+function diffContent(base: unknown, next: unknown): unknown {
+  if (base === next) return undefined;
+
+  if (isPlainObject(base) && isPlainObject(next)) {
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(next)) {
+      const d = diffContent((base as Record<string, unknown>)[key], next[key]);
+      if (d !== undefined) out[key] = d;
+    }
+    return Object.keys(out).length ? out : undefined;
+  }
+
+  if (Array.isArray(base) && Array.isArray(next)) {
+    if (base.length !== next.length) return next;
+    let touched = false;
+    const out = next.map((item, i) => {
+      const d = diffContent(base[i], item);
+      if (d === undefined) return KEEP;
+      touched = true;
+      return d;
+    });
+    return touched ? out : undefined;
+  }
+
+  return next;
 }
 
 /**
@@ -451,10 +510,37 @@ function readSaved(): SavedCopy | null {
   return null;
 }
 
-function readDraft(): SiteContent | null {
+/**
+ * The stored draft: the edits, and the content they were made over.
+ *
+ * `base` is not used to decide anything -- a patch applies over whatever is
+ * current, which is the point of it being a patch -- but it says, in the
+ * stored file, which version an edit was made against.
+ */
+interface DraftFile {
+  v: 2;
+  base: string;
+  patch: unknown;
+}
+
+/**
+ * The draft's edits, ready to merge over the current content.
+ *
+ * A draft written before this was a patch is a whole copy of the page. It is
+ * still read -- throwing it away would throw away unsaved work -- and it still
+ * carries the old hazard of re-applying everything it holds, so it is also the
+ * last of its kind: the next edit rewrites it as a patch.
+ */
+function readDraft(): unknown | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
-    return raw ? (migrateDraft(JSON.parse(raw)) as SiteContent) : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as unknown;
+    const patch =
+      isPlainObject(parsed) && (parsed as Partial<DraftFile>).v === 2
+        ? (parsed as unknown as DraftFile).patch
+        : parsed;
+    return migrateDraft(patch);
   } catch {
     return null;
   }
@@ -689,7 +775,15 @@ export function ContentProvider({
 
   const persistDraft = useCallback((next: SiteContent) => {
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+      /* Against the content this page holds, not against the bundle: after a
+         save from this page, that is what the next edit is a change to. */
+      const patch = diffContent(baseRef.current, next);
+      if (patch === undefined) {
+        localStorage.removeItem(DRAFT_KEY);
+      } else {
+        const file: DraftFile = { v: 2, base: baseShaRef.current, patch };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(file));
+      }
     } catch {
       /* ignore quota errors */
     }
