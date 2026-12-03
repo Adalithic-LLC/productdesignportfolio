@@ -3107,12 +3107,12 @@
     "strategy": {
       "eyebrow": "Strategy",
       "titleLead": "Closing the gap between",
-      "titleHighlight": "learning and conversations in the wild.",
+      "titleHighlight": "learning and conversations.",
       "intro": [
-        "User research gave me a clearer understanding of which problems to address. With the goal of Arcatext being to close the gap between learning and holding a real conversation, the method and high-level concept became the next question.",
+        "User research gave me a clearer understanding of which problems to address to create value for users and a profitable business.",
         {
           "type": "paragraph",
-          "text": "The strategy required me to decide which problems were highest priority to users and what would lead to long term success for the business, considering technology, competition, and cost."
+          "text": "With the next goal being closing the gap between learning the language and holding a real conversation, the high-level concept became the next question."
         },
         {
           "type": "element",
@@ -3195,11 +3195,8 @@
           "text": "I diverged on the high level product direction, choosing one major theme for each concept."
         },
         {
-          "type": "paragraph",
-          "text": ""
-        },
-        {
           "type": "element",
+          "text": "",
           "variant": "strategy-options",
           "data": {}
         }
@@ -3208,9 +3205,9 @@
         {
           "type": "heading",
           "style": "h3",
-          "text": "Combining concepts"
+          "text": "Combining concepts & building strategically"
         },
-        "After developing a set of high-level options, I landed on a strategy that combines what most learners & teachers wanted and leveraged the speed of AI development to build, test, and launch quickly.\n\nI combined the best aspects of each concept into a flexible learning platform that would allow for user-driven learning with embedded guidance. This allowed me to connect ideas in meaningful ways, like tracking words used in AI & Community chats and updating goal progression.\n\nThe feature prioritization and staging happened next and required me to consider which features enable other features, which create the most value for users, and which can stand alone as a viable product while the rest is in development.\n\nThe other part of the strategy focused on developing a valuable freemium product.\n\nStarting with a keyboard gave Arcatext the most versatile entry point into the learner’s communication life. Instead of asking users to practice in one new destination, the keyboard could plug into daily texting with friends and penpals, language-exchange apps, dating apps, email, and AI chatbots. This allowed me to test the core learning hypothesis — that real texting can become effective language practice — across many existing contexts before investing in a dedicated AI conversation platform for more focused learning.\n\nProduct strategy meant constantly weighing the relationship between the learner, the product experience, the technical system, and the market. I had to prioritize what would reduce friction in the short term while setting up the product for a broader language-learning platform later.\n\nArcatext combined a custom keyboard, AI translation, subscription pricing, and future learning features, so product decisions could not be separated from technical and business constraints. Model choice affected cost and latency. Keyboard limitations affected interaction design. Pricing affected infrastructure decisions. Each strategic decision had to balance user value, technical feasibility, and long-term scalability.\n\nOne half of the product strategy centered on extracting aspects of real communication, converting those into app-based activities and tools, then deciding which features to build first and why."
+        "From here, I built a connected system that is aware of what users are typing, missing, and getting right, then puts that data to work. (ie. an AI Chat conversation can contribute to a user's vocabulary goal)\n\nThis enabled user-driven learning with embedded strucure & guidance, serving multiple learning styles and proficiency levels.\n\nNext, I planned feature prioritization and staging, considering how to create immediate value inside of 3rd party apps, before my primary app content library was built out."
       ],
       "quoteLead": "“The keyboard is not just a translation shortcut. It is the",
       "quoteHighlight": "entry point into a larger learning system.”",
@@ -6657,6 +6654,25 @@
     },
     "arcatext-04": {
       "hidden": []
+    },
+    "arcatext-03": {
+      "3": [
+        {
+          "type": "paragraph",
+          "text": "Starting with a keyboard gave Arcatext the most versatile entry point into the learner’s life. Instead of asking users to practice in one new destination, the keyboard could plug into daily texting with friends and penpals, language-exchange apps, dating apps, email, and AI chatbots. This allowed me to test the core learning hypothesis — that real texting can become effective language practice — across many existing contexts before investing in a dedicated AI conversation platform for more focused learning.\n\nProduct strategy meant constantly weighing the relationship between the learner, the product experience, the technical system, and the market. I had to prioritize what would reduce friction in the short term while setting up the product for a broader language-learning platform later.\n\nArcatext combined a custom keyboard, AI translation, subscription pricing, and future learning features, so product decisions could not be separated from technical and business constraints. Model choice affected cost and latency. Keyboard limitations affected interaction design. Pricing affected infrastructure decisions. Each strategic decision had to balance user value, technical feasibility, and long-term scalability.\n\nOne half of the product strategy centered on extracting aspects of real communication, converting those into app-based activities and tools, then deciding which features to build first and why.\n\n\nSeeing all the pieces laid out helped me understand how to craft a freemium product."
+        }
+      ],
+      "order": [
+        "0",
+        "1",
+        "2",
+        "6",
+        "3",
+        "4",
+        "5",
+        "7",
+        "8"
+      ]
     }
   },
   "aristotle": {
