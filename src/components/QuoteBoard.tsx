@@ -17,7 +17,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { createContext } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, Link2, MessageSquareQuote, Plus, X } from 'lucide-react';
+import { Check, Link2, Maximize2, MessageSquareQuote, Minus, Plus, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Editable } from '@/content/Editable';
 import { ItemGroup } from '@/content/EditableBlocks';
@@ -47,9 +47,6 @@ const NOTE_STYLE: Record<NoteColor, string> = {
   teal: 'bg-teal-200/80 text-teal-950 dark:bg-teal-300/15 dark:text-teal-100',
 };
 
-/** A hand-placed look without a hand: the tilt is derived, not random, so a
-    note sits the same way on every render and nothing jumps on a re-render. */
-const tilt = (i: number) => [-1.6, 1.1, -0.7, 1.8, -1.2, 0.6][i % 6];
 
 interface BoardApi {
   /** Open the board, scrolled to this cluster. */
@@ -396,22 +393,19 @@ export function QuoteNotesElement({
 function Note({
   path,
   color,
-  index,
   who,
 }: {
   path: string;
   color: NoteColor;
-  index: number;
   who: string;
 }) {
   const { isAdmin } = useContent();
   return (
     <div
       className={cn(
-        'rounded-[10px] px-4 py-3.5 shadow-sm transition-transform duration-200 hover:rotate-0 hover:shadow-md',
+        'rounded-[10px] px-4 py-3.5 shadow-sm transition-shadow duration-200 hover:shadow-md',
         NOTE_STYLE[color]
       )}
-      style={{ transform: `rotate(${tilt(index)}deg)` }}
     >
       <Editable
         as="p"
@@ -450,17 +444,65 @@ function QuoteBoardModal({
   const { content, isAdmin } = useContent();
   const board = content.arcatext.quoteBoard;
   const scroller = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState<string | null>(null);
+  /* The board is panned and zoomed rather than scrolled, the way the board it
+     is a picture of would be: a wall is looked around, not paged through. */
+  const [view, setView] = useState<{ x: number; y: number; z: number }>({ x: 0, y: 0, z: 1 });
+  const pan = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
+  const [panning, setPanning] = useState(false);
 
-  /* Scrolled, then lit for a beat: the board can be long, and arriving at the
+  const clampZoom = (z: number) => Math.min(2, Math.max(0.25, z));
+
+  /* Zoom about a point, so the thing under the cursor stays under it. */
+  const zoomAt = useCallback((factor: number, cx?: number, cy?: number) => {
+    const box = scroller.current?.getBoundingClientRect();
+    setView((v) => {
+      const z = clampZoom(v.z * factor);
+      if (z === v.z) return v;
+      const px = cx ?? (box ? box.width / 2 : 0);
+      const py = cy ?? (box ? box.height / 2 : 0);
+      const k = z / v.z;
+      return { z, x: px - (px - v.x) * k, y: py - (py - v.y) * k };
+    });
+  }, []);
+
+  /* Fits the whole wall in view, which is how the board opens: the shape of
+     it -- how many columns, how long each one runs -- is the first thing
+     worth seeing. */
+  const fit = useCallback(() => {
+    const box = scroller.current?.getBoundingClientRect();
+    const inner = canvas.current;
+    if (!box || !inner) return;
+    const w = inner.scrollWidth;
+    const h = inner.scrollHeight;
+    if (!w || !h) return;
+    const z = clampZoom(Math.min((box.width - 32) / w, (box.height - 32) / h, 1));
+    setView({ z, x: (box.width - w * z) / 2, y: Math.max(16, (box.height - h * z) / 2) });
+  }, []);
+
+  /* Opened on the whole wall, so its shape is the first thing seen. A deep
+     link overrides this a frame later with the column it names. */
+  useEffect(() => {
+    if (!open) return;
+    const t = window.setTimeout(fit, 20);
+    return () => window.clearTimeout(t);
+  }, [open, fit]);
+
+  /* Moved to, then lit for a beat: the board is wide, and arriving at the
      right cluster with nothing to say so reads as having arrived at the top. */
   useEffect(() => {
     if (!open || !focusId) return;
     const t = window.setTimeout(() => {
-      const el = scroller.current?.querySelector<HTMLElement>(`[data-cluster="${focusId}"]`);
-      /* `inline`, not `block`: the board scrolls sideways, and block alone
-         leaves a cluster off to the right exactly where it was. */
-      el?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'auto' });
+      const el = canvas.current?.querySelector<HTMLElement>(`[data-cluster="${focusId}"]`);
+      const box = scroller.current?.getBoundingClientRect();
+      /* Put the column at the left edge rather than the middle: a column is
+         tall and narrow, and centring it wastes the half of the window the
+         next one would have filled. */
+      if (el && box) {
+        const z = 1;
+        setView({ z, x: 24 - el.offsetLeft * z, y: 16 });
+      }
       setLit(focusId);
     }, 30);
     const off = window.setTimeout(() => setLit(null), 1800);
@@ -534,19 +576,63 @@ function QuoteBoardModal({
             </button>
           </div>
 
-          {/* Sideways, like the board it is a picture of: a cluster is a
-              column, and the subgroups stack inside it. */}
+          {/* A wall rather than a page: the columns sit on a canvas that is
+              dragged around and zoomed, so a board too wide for any window
+              can still be taken in whole and then looked at closely. */}
           <div
             ref={scroller}
-            className="flex flex-1 gap-5 overflow-auto px-5 py-6 sm:px-7 [scrollbar-width:thin]"
+            onWheel={(e) => {
+              /* Pinch on a trackpad arrives as a wheel with ctrlKey set; a
+                 plain wheel scrolls the wall the way it would scroll a page. */
+              const box = e.currentTarget.getBoundingClientRect();
+              if (e.ctrlKey || e.metaKey) {
+                zoomAt(Math.exp(-e.deltaY / 220), e.clientX - box.left, e.clientY - box.top);
+              } else {
+                setView((v) => ({ ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
+              }
+            }}
+            onPointerDown={(e) => {
+              /* Dragging the wall is for the wall. A note being edited, a
+                 button, or a link keeps its own pointer. */
+              const t = e.target as HTMLElement;
+              if (t.closest('button, a, [contenteditable="true"]')) return;
+              if (e.button !== 0 && e.button !== 1) return;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              pan.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+              setPanning(true);
+            }}
+            onPointerMove={(e) => {
+              const p0 = pan.current;
+              if (!p0) return;
+              setView((v) => ({ ...v, x: p0.vx + (e.clientX - p0.x), y: p0.vy + (e.clientY - p0.y) }));
+            }}
+            onPointerUp={() => {
+              pan.current = null;
+              setPanning(false);
+            }}
+            onPointerCancel={() => {
+              pan.current = null;
+              setPanning(false);
+            }}
+            className={cn(
+              'relative flex-1 touch-none overflow-hidden',
+              panning ? 'cursor-grabbing' : 'cursor-grab'
+            )}
           >
-            <ItemGroup as="div" path="arcatext.quoteBoard.clusters" className="flex gap-5">
+            <div
+              ref={canvas}
+              style={{
+                transform: `translate(${view.x}px, ${view.y}px) scale(${view.z})`,
+                transformOrigin: '0 0',
+              }}
+              className="absolute left-0 top-0 flex w-max items-start gap-5 p-6"
+            >
+            <ItemGroup as="div" path="arcatext.quoteBoard.clusters" className="flex items-start gap-5">
               {board.clusters.map((cluster, ci) => {
                 /* Groups before this column, so the colour keeps walking
                    across the board instead of restarting at every cluster. */
                 let g0 = 0;
                 for (let k = 0; k < ci; k++) g0 += board.clusters[k].groups.length;
-                let n = 0;
                 return (
                   <section
                     key={cluster.id || ci}
@@ -603,7 +689,6 @@ function QuoteBoardModal({
                                 key={ni}
                                 color={isColor(note.color) ? note.color : color}
                                 who={note.who ?? ''}
-                                index={n++}
                                 path={`arcatext.quoteBoard.clusters.${ci}.groups.${gi}.notes.${ni}`}
                               />
                             ))}
@@ -616,6 +701,45 @@ function QuoteBoardModal({
                 );
               })}
             </ItemGroup>
+            </div>
+
+            {/* The controls sit on the window, not the wall, so they stay put
+                and stay the same size however far the wall is zoomed. */}
+            <div className="pointer-events-none absolute bottom-4 right-4 flex items-center gap-1 rounded-full border border-border/60 bg-background/90 p-1 shadow-lg backdrop-blur">
+              <button
+                type="button"
+                onClick={() => zoomAt(1 / 1.25)}
+                aria-label="Zoom out"
+                className="pointer-events-auto grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <Minus className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={fit}
+                aria-label="Fit the whole board"
+                className="pointer-events-auto grid h-8 min-w-12 place-items-center rounded-full px-2 font-mono text-[11px] tabular-nums text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {Math.round(view.z * 100)}%
+              </button>
+              <button
+                type="button"
+                onClick={() => zoomAt(1.25)}
+                aria-label="Zoom in"
+                className="pointer-events-auto grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+              <span className="mx-1 h-5 w-px bg-border/70" aria-hidden />
+              <button
+                type="button"
+                onClick={fit}
+                aria-label="Fit the whole board"
+                className="pointer-events-auto grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <Maximize2 className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
