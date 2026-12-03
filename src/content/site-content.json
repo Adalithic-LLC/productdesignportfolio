@@ -3133,7 +3133,7 @@
       "productResponses": []
     },
     "strategy": {
-      "eyebrow": "Strategy",
+      "eyebrow": "Product Strategy",
       "titleLead": "Closing the gap between",
       "titleHighlight": "learning and conversations.",
       "intro": [
@@ -3897,6 +3897,30 @@
         {
           "n": "Phase 4",
           "name": ""
+        },
+        {
+          "n": "Phase 6",
+          "name": "New phase"
+        },
+        {
+          "n": "Phase 7",
+          "name": "New phase"
+        },
+        {
+          "n": "Phase 8",
+          "name": "New phase"
+        },
+        {
+          "n": "Phase 9",
+          "name": "New phase"
+        },
+        {
+          "n": "Phase 10",
+          "name": "New phase"
+        },
+        {
+          "n": "Phase 11",
+          "name": "New phase"
         }
       ],
       "rows": [
@@ -3909,6 +3933,11 @@
               "col": 1,
               "span": 5,
               "text": "Language Learning"
+            },
+            {
+              "col": 6,
+              "span": 1,
+              "text": "Optimization"
             }
           ]
         },
@@ -3931,7 +3960,7 @@
             {
               "col": 2,
               "span": 1,
-              "text": "AI chat"
+              "text": "AI chat and creative writing"
             },
             {
               "col": 4,
@@ -3947,6 +3976,36 @@
               "col": 3,
               "span": 1,
               "text": "Community chat"
+            },
+            {
+              "col": 6,
+              "span": 1,
+              "text": "Improve keyboard performance and availability"
+            },
+            {
+              "col": 7,
+              "span": 1,
+              "text": "Expansion of vocabulary goals (to 10,000 words/phrases)"
+            },
+            {
+              "col": 8,
+              "span": 1,
+              "text": "LLM prompt optimization"
+            },
+            {
+              "col": 9,
+              "span": 1,
+              "text": "Open source LLM model migration"
+            },
+            {
+              "col": 10,
+              "span": 1,
+              "text": "Freemium"
+            },
+            {
+              "col": 11,
+              "span": 1,
+              "text": "Chinese market penetration"
             }
           ]
         },
@@ -3963,7 +4022,7 @@
             {
               "col": 2,
               "span": 1,
-              "text": "24/7 access to customizable conversations"
+              "text": "24/7 access to customizable conversations and activities"
             },
             {
               "col": 4,
@@ -3979,6 +4038,36 @@
               "col": 3,
               "span": 1,
               "text": "Conversations with real people"
+            },
+            {
+              "col": 6,
+              "span": 1,
+              "text": "Approaching Google Gboard performance and wider locale inclusion (Russian, Chinese etc)\n\nmention the analysis admin app"
+            },
+            {
+              "col": 7,
+              "span": 1,
+              "text": "and building out more curated practice chats"
+            },
+            {
+              "col": 8,
+              "span": 1,
+              "text": "Reducing token consumption for user benefit - more app usage"
+            },
+            {
+              "col": 9,
+              "span": 1,
+              "text": "Shifting from Open AI token cost to GPU cost with self hosted trained model"
+            },
+            {
+              "col": 10,
+              "span": 1,
+              "text": "Create value for free users and clear pathways & motivations to subscribe"
+            },
+            {
+              "col": 11,
+              "span": 1,
+              "text": "Add qualifying LLM backend for Chinese law to open up market in China"
             }
           ]
         },
@@ -4026,7 +4115,7 @@
             },
             {
               "col": 2,
-              "span": 2,
+              "span": 3,
               "text": "Penpal apps"
             },
             {
