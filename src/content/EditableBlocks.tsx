@@ -550,6 +550,48 @@ function seamable(
 const SEAM_DEPTH = 2;
 
 /**
+ * True for a wrapper part with nothing left to draw.
+ *
+ * Hiding every piece inside a box does not hide the box: a `rounded-2xl
+ * bg-primary/10 p-8` whose heading and paragraph are both off still paints
+ * its background and still pays its padding, so the page shows a coloured
+ * empty rectangle where the admin believes they removed something. Two of
+ * them sat between the insights and the strategy.
+ *
+ * So a wrapper goes when everything it holds is gone: every part of it
+ * hidden -- or itself an empty wrapper, since boxes nest -- and nothing
+ * inserted in the gaps between them, which would be content of its own.
+ *
+ * Only outside Move mode. Move mode is where a hidden part is found and
+ * brought back, and a box that has vanished cannot be opened.
+ */
+function emptyGroup(
+  content: unknown,
+  prefix: string,
+  child: ReactNode,
+  depth: number
+): boolean {
+  if (!(depth > 0 && seamable(child))) return false;
+  const inner = `${prefix}-in`;
+  const kids = Children.toArray((child as ReactElement<{ children?: ReactNode }>).props.children);
+  const hiddenRaw = getByPath(content, `${inner}.hidden`);
+  const hidden = new Set(Array.isArray(hiddenRaw) ? (hiddenRaw as string[]) : []);
+
+  for (let i = 0; i < kids.length; i++) {
+    const key = String(i);
+    if (hidden.has(key)) continue;
+    if (!emptyGroup(content, `${inner}.${key}`, kids[i], depth - 1)) return false;
+  }
+  /* A block put in one of this group's own gaps is content the wrapper is
+     now there to hold, whatever became of the markup around it. */
+  for (let i = 0; i <= kids.length; i++) {
+    const arr = getByPath(content, `${inner}.${i}`);
+    if (Array.isArray(arr) && arr.length) return false;
+  }
+  return true;
+}
+
+/**
  * One level of a section's own markup: a slot in every gap, and -- in Move
  * mode -- a handle on every part between them, so the page's own pieces can be
  * reordered and hidden the way inserted blocks already can.
@@ -634,7 +676,9 @@ function SeamGroup({
   return (
     <>
       {order.map((key, gap) => {
-        const isHidden = hidden.has(key);
+        const isHidden =
+          hidden.has(key) ||
+          (!inMove && emptyGroup(content, `${prefix}.${key}`, kids[Number(key)], depth));
         const slot = <BlockSlot path={`${prefix}.${key}`} rise={rise} />;
         if (!inMove) {
           /* Outside Move mode a part is just the page, with one exception:

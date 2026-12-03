@@ -96,15 +96,18 @@ export function ArcatextStrategicOptions() {
   const items = data?.items ?? [];
   if (!items.length) return null;
 
-  /* The grid this replaced ran the width of the page, and the two halves of a
-     card want the room: the option's own column would put them back at the
-     measure the five columns had. */
+  /* Two options to a row, and inside each the gives and the costs stacked.
+     One option per row across the page left each half a short, wide column
+     that ran a one-line bullet across two thirds of the screen; stacking them
+     gives both a sane measure, and halving the card's width puts two options
+     in view at once, which is how a set of options is read -- against each
+     other. */
   return (
-    <FullBleed className="not-prose space-y-4">
+    <FullBleed className="not-prose grid gap-4 lg:grid-cols-2">
       {items.map((opt, i) => (
         <article
           key={i}
-          className="rounded-2xl border border-border/60 bg-card/40 p-5 sm:p-6"
+          className="flex h-full flex-col rounded-2xl border border-border/60 bg-card/40 p-5 sm:p-6"
         >
           {/* The option itself: the number keeps the five in order at a
               glance, and the one-line description says what it is before the
@@ -128,7 +131,7 @@ export function ArcatextStrategicOptions() {
             </div>
           </header>
 
-          <div className="grid items-start gap-3 lg:grid-cols-2">
+          <div className="grid items-start gap-3">
             <Side
               base={`${BASE}.items.${i}.pros`}
               items={opt.pros ?? []}
