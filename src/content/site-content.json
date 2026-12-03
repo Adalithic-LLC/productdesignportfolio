@@ -505,7 +505,7 @@
     "brand": "Arcatext",
     "toc": [
       "Overview",
-      "Problem / Opportunity",
+      "Insights & Requirements",
       "Strategy",
       "Product System",
       "Key Design Decisions",
@@ -2036,6 +2036,10 @@
                   "text": "I mean honestly I just. I open it on the train, do the thing, close it, and I couldn't tell you one sentence I learned."
                 },
                 {
+                  "who": "P24 · Japanese, 19",
+                  "text": "i can do the lessons perfectly and then freeze the second someone actually messages me"
+                },
+                {
                   "who": "P04 · Japanese, 41",
                   "text": "My comprehension is fine when I control the pace. The moment somebody speaks at me, it all goes."
                 },
@@ -2046,6 +2050,10 @@
                 {
                   "who": "P06 · German, work",
                   "text": "I can read a contract. I cannot order lunch. It optimised for the wrong half."
+                },
+                {
+                  "who": "P26 · German",
+                  "text": "I passed every exercise it set me. It turns out those were the wrong exercises."
                 },
                 {
                   "who": "P07 · Portuguese",
@@ -2065,6 +2073,10 @@
                   "text": "nobody says 'the owl drinks milk' lol. i need to say i'm running late"
                 },
                 {
+                  "who": "P20 · Korean, 25",
+                  "text": "the app teaches me to say i am going to the library?? nobody has ever said that to me"
+                },
+                {
                   "who": "P07 · Portuguese",
                   "text": "Real messages are full of slang and typos and half-finished thoughts. The app never once prepared me for that."
                 },
@@ -2075,6 +2087,10 @@
                 {
                   "who": "P11 · Spanish, 22",
                   "text": "nobody writes full sentences in a group chat, and that is the only thing it teaches"
+                },
+                {
+                  "who": "P17 · Italian, 38",
+                  "text": "My wife's cousin sent me a voice note full of half-words and laughing. Nothing I had studied covered any of it."
                 },
                 {
                   "who": "P10 · Spanish",
@@ -2108,6 +2124,10 @@
                   "text": "Having access to other learners is great, but I keep having the same conversations and I don't know if I'm really growing."
                 },
                 {
+                  "who": "P23 · Thai",
+                  "text": "We talk and it is nice. I cannot point at anything and say that got better."
+                },
+                {
                   "who": "P31 · Italian",
                   "text": "An hour of friendly conversation, and no idea whether it was an hour well spent."
                 },
@@ -2127,10 +2147,6 @@
                 {
                   "who": "P08 · Korean",
                   "text": "I'd stick with it if it felt like it was building towards something."
-                },
-                {
-                  "who": "P01 · Spanish, 3 yrs",
-                  "text": "I would stay with it if something told me I was moving forward."
                 },
                 {
                   "who": "P03 · Spanish, 28",
@@ -2172,6 +2188,10 @@
                   "text": "The people are not the problem. Being wrong in front of them is the problem."
                 },
                 {
+                  "who": "P24 · Japanese, 19",
+                  "text": "i have a whole group chat of japanese friends and i read it every day without ever posting"
+                },
+                {
                   "who": "P11 · Spanish, 22",
                   "text": "i have the whole message ready and then i just do not send it"
                 },
@@ -2195,6 +2215,10 @@
                 {
                   "who": "P17 · Italian, 38",
                   "text": "I sent something I thought was warm and it landed completely cold. I only found out because she asked if I was upset with her."
+                },
+                {
+                  "who": "P21 · Japanese",
+                  "text": "It turned a joke into a statement. She replied very seriously."
                 },
                 {
                   "who": "P04 · Japanese, 41",
@@ -2265,10 +2289,6 @@
                   "text": "The first ten messages are always the same ten messages."
                 },
                 {
-                  "who": "P31 · Italian",
-                  "text": "I could write the opening exchange from memory at this point."
-                },
-                {
                   "who": "P30 · Korean, 23",
                   "text": "you need the back and forth for it to be worth anything, and it almost never gets that far"
                 }
@@ -2298,6 +2318,10 @@
                 {
                   "who": "P03 · Spanish, 28",
                   "text": "Whoever is more confident sets the language, and it is never me."
+                },
+                {
+                  "who": "P12 · Mandarin",
+                  "text": "An hour together. Twenty minutes of it in Mandarin, on a good day."
                 },
                 {
                   "who": "P31 · Italian",
@@ -2348,10 +2372,6 @@
               "title": "Scrolling back to work out where we were",
               "notes": [
                 {
-                  "who": "P05 · Spanish, 34",
-                  "text": "I translate what they sent, then re-translate what I wrote, just to check it didn't change on me."
-                },
-                {
                   "who": "P04 · Japanese, 41",
                   "text": "I lose the thread entirely, because half the conversation is sitting in a different app."
                 },
@@ -2393,10 +2413,6 @@
                   "text": "Four chats open, and four backlogs of untranslated context to get through first."
                 },
                 {
-                  "who": "P03 · Spanish, 28",
-                  "text": "I end up repeating myself because checking is more work than repeating."
-                },
-                {
                   "who": "P09 · French, 17",
                   "text": "i mix up which person i told what, because none of it is in a language i can skim"
                 }
@@ -2428,10 +2444,6 @@
                   "text": "A syllabus is not the problem. A syllabus that cannot be told anything is the problem."
                 },
                 {
-                  "who": "P26 · German",
-                  "text": "I want to see that I am further along than last month. That part works."
-                },
-                {
                   "who": "P18 · Spanish, teacher",
                   "text": "Progression matters. Progression decided entirely without the learner does not."
                 }
@@ -2451,6 +2463,10 @@
                 {
                   "who": "P06 · German, work",
                   "text": "I need the vocabulary for standups and emails. It keeps giving me zoo animals."
+                },
+                {
+                  "who": "P19 · Arabic",
+                  "text": "I am learning this to speak to my grandmother. It is teaching me to book a hotel room."
                 },
                 {
                   "who": "P12 · Mandarin",
@@ -2521,10 +2537,6 @@
                   "text": "My teacher sets homework and the app sets something else, and I do whichever one is already open."
                 },
                 {
-                  "who": "P14 · Spanish",
-                  "text": "She has no idea what I practise on my own, and I have no idea whether any of it helps the lesson."
-                },
-                {
                   "who": "P08 · Korean",
                   "text": "The app and the class never once referred to each other."
                 }
@@ -2552,10 +2564,6 @@
                 {
                   "who": "P28 · Japanese, teacher",
                   "text": "I have thirty students. I need to see the class at a glance, not sign in as each of them."
-                },
-                {
-                  "who": "P29 · French, teacher",
-                  "text": "I would set the conversation topic for the week if the app allowed it."
                 }
               ]
             }
@@ -2589,6 +2597,10 @@
                   "text": "I wanted left as in direction. It gave me left as in departed."
                 },
                 {
+                  "who": "P25 · Hindi",
+                  "text": "It gave me one word where there are three, and it did not say so. Not once has it said so."
+                },
+                {
                   "who": "P16 · Japanese",
                   "text": "One word, two meanings, and no prompt asking me which."
                 }
@@ -2610,12 +2622,20 @@
                   "text": "Formal or informal changes every sentence in German, and it simply guesses."
                 },
                 {
+                  "who": "P21 · Japanese",
+                  "text": "Polite Japanese and friendly Japanese are almost different languages, and it only writes one of them."
+                },
+                {
                   "who": "P17 · Italian, 38",
                   "text": "I wanted it warmer. There is no dial for warmer."
                 },
                 {
                   "who": "P19 · Arabic",
                   "text": "The verb changes depending on who I am and who I am speaking to. It guesses, and it is wrong about half the time."
+                },
+                {
+                  "who": "P22 · Korean, 31",
+                  "text": "Korean changes with who is older. The tool has no idea who is older, and it never asks."
                 },
                 {
                   "who": "P29 · French, teacher",
@@ -2678,6 +2698,10 @@
                   "text": "Half my time in the conversation goes on decoding it rather than being in it."
                 },
                 {
+                  "who": "P23 · Thai",
+                  "text": "Their message arrives and my first thought is how long it will take me to read it."
+                },
+                {
                   "who": "P12 · Mandarin",
                   "text": "Their message, then my message. Two trips to another app for one exchange."
                 },
@@ -2713,6 +2737,10 @@
                   "text": "I would trust it considerably more if it ever admitted to being unsure."
                 },
                 {
+                  "who": "P24 · Japanese, 19",
+                  "text": "it never says 'i am not sure about this one', so i am never sure about any of them"
+                },
+                {
                   "who": "P02 · Italian",
                   "text": "No warning, no flag, nothing. Just an answer."
                 },
@@ -2736,10 +2764,6 @@
                 {
                   "who": "P14 · Spanish",
                   "text": "I know enough to spot a bad translation. I do not know enough to repair one."
-                },
-                {
-                  "who": "P18 · Spanish, teacher",
-                  "text": "A student cannot learn from a correction they are not allowed to question."
                 },
                 {
                   "who": "P20 · Korean, 25",
@@ -2808,10 +2832,6 @@
                 {
                   "who": "P22 · Korean, 31",
                   "text": "Those first months went on the alphabet rather than the language, and I nearly gave up inside them."
-                },
-                {
-                  "who": "P21 · Japanese",
-                  "text": "Give me the sound of it and I can manage the rest myself."
                 }
               ]
             }
@@ -2835,10 +2855,6 @@
                 {
                   "who": "P11 · Spanish, 22",
                   "text": "i type half spanish half english all the time and nothing handles that"
-                },
-                {
-                  "who": "P03 · Spanish, 28",
-                  "text": "I want to use what I know. Handing the whole sentence over is the opposite of practising."
                 },
                 {
                   "who": "P06 · German, work",
@@ -2870,10 +2886,6 @@
                   "text": "it treats my french like a mistake instead of an attempt"
                 },
                 {
-                  "who": "P01 · Spanish, 3 yrs",
-                  "text": "There is no setting for check this rather than redo this."
-                },
-                {
                   "who": "P31 · Italian",
                   "text": "It overwrites the sentence, so I never find out whether mine would have worked."
                 }
@@ -2901,6 +2913,10 @@
                   "text": "paying for translation feels a bit like paying for a calculator"
                 },
                 {
+                  "who": "P11 · Spanish, 22",
+                  "text": "my phone already does this for free when i hold down on a message"
+                },
+                {
                   "who": "P12 · Mandarin",
                   "text": "Translation is a utility now. Utilities are free."
                 },
@@ -2911,6 +2927,10 @@
                 {
                   "who": "P09 · French, 17",
                   "text": "why would i pay for the thing that is already built into my keyboard"
+                },
+                {
+                  "who": "P26 · German",
+                  "text": "The free one is in the share sheet. Yours would have to be better than free and closer to hand."
                 }
               ]
             },
@@ -2926,6 +2946,10 @@
                   "text": "I would pay for the part that remembers what I keep getting wrong, not for the translating."
                 },
                 {
+                  "who": "P27 · Spanish, teacher",
+                  "text": "I would put my whole class on something that showed me what they were struggling with. I would not pay a cent for translation."
+                },
+                {
                   "who": "P29 · French, teacher",
                   "text": "Charge for the learning. The translation should simply be how it works."
                 },
@@ -2936,6 +2960,10 @@
                 {
                   "who": "P06 · German, work",
                   "text": "I pay for tools that save me time at work. This would need to save me something I can name."
+                },
+                {
+                  "who": "P18 · Spanish, teacher",
+                  "text": "Sell me what a student got wrong and how often. The translating is the easy part, and it is already free."
                 },
                 {
                   "who": "P14 · Spanish",
